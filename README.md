@@ -51,6 +51,16 @@ node generate_manifest.js
 
 Use `$...$` for inline maths and `$$...$$` for display (centred) maths. Every `\` in LaTeX must be written as `\\` inside a JS string.
 
+## Mock exams
+
+A topic with `"mode": "exam"` in its `meta.json` opens in `exam.html` instead of `practice.html`. The page has a timer, multiple-choice options and mark schemes, and no answer is added to the page until the student finishes the test. See `data/grade-11/biology-hl-midterms/` for the format:
+
+- `type: "mcq"` needs `options`, `correct` (index of the right option) and `answer` (explanation).
+- `type: "structured"` needs `parts`, each with `label`, `text`, `marks` and `answer`.
+- `PAPER.minutes` sets the length of the test.
+
+Exam topics are left out of the random Practice Test.
+
 ## Deploying to Render
 
 The repo includes a `render.yaml` that configures the service automatically.
@@ -73,6 +83,7 @@ maths-website/
 ├── grade.html              # Grade page — topic grid
 ├── topic.html              # Topic page — set list
 ├── practice.html           # Practice page — questions
+├── exam.html               # Mock exam — timed, answers shown only at the end
 ├── test.html               # Practice Test — randomised 10-question test
 ├── styles.css              # Shared styles
 ├── server.js               # Local dev server (Node.js)

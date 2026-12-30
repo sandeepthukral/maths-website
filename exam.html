@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock exam — Maths Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="#" id="bc-grade-link">…</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="#" id="bc-topic-link">…</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current" id="bc-set">…</span>
+    </nav>
+
+    <div class="page-head">
+      <h1 class="page-title" id="exam-title">Loading…</h1>
+    </div>
+
+    <div class="exam-bar" id="exam-bar" hidden>
+      <span id="exam-timer" class="exam-timer" role="timer"></span>
+      <span class="counter" id="exam-progress"></span>
+    </div>
+
+    <main id="exam-main"></main>
+  </div>
+
+  <script>
+    // An array, because an object would put the key "2" before "1A".
+    const PARTS = [
+      { id: '1A', title: 'Part 1A — Multiple choice', hint: 'Choose the best answer. Try not to spend more than 45 minutes on this part.' },
+      { id: '1B', title: 'Part 1B — Open response',   hint: 'Write your answers on paper, and use a pencil for drawings. The marks show how many separate points to make.' },
+      { id: '2',  title: 'Part 2 — Data analysis',    hint: 'Write your answers on paper. Use the graphs and tables in your answers.' }
+    ];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const main = document.getElementById('exam-main');
+
+    let storageKey = '';
+    // Everything the student has done; saved so that a refresh does not lose the test.
+    let state = { startedAt: null, finishedAt: null, choices: {}, selfMarks: {} };
+    let ticker = null;
+
+    /* ── Helpers ────────────────────────────── */
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error(`Could not load ${src}`));
+        document.head.appendChild(s);
+      });
+    }
+
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* storage is off: the test still works */ }
+    }
+
+    function restore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved) state = { ...state, ...saved };
+      } catch { /* nothing usable was saved */ }
+    }
+
+    const mcqs       = () => QUESTIONS.filter(q => q.type === 'mcq');
+    const sumMarks   = qs => qs.reduce((sum, q) => sum + q.marks, 0);
+    const isFinished = () => state.finishedAt !== null;
+    const image      = (src, alt) => src ? `<img src="${src}" class="q-diagram q-diagram--exam" alt="${alt || ''}">` : '';
+
+    function clock(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const pad = n => String(n).padStart(2, '0');
+      return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+    }
+
+    /* ── Start screen ───────────────────────── */
+    function renderStart() {
+      const row = part => {
+        const qs = QUESTIONS.filter(q => q.part === part.id);
+        return `<tr><td>${part.title}</td><td>${qs.length}</td><td>${sumMarks(qs)}</td></tr>`;
+      };
+      main.innerHTML = `
+        <div class="question-card exam-intro">
+          <table>
+            <tr><th>Part</th><th>Questions</th><th>Marks</th></tr>
+            ${PARTS.map(row).join('')}
+            <tr><th>Total</th><th>${QUESTIONS.length}</th><th>${sumMarks(QUESTIONS)}</th></tr>
+          </table>
+          <ul>
+            <li>You have <strong>${PAPER.minutes} minutes</strong>. The timer starts when you press the button.</li>
+            <li>You need paper, a pen, a pencil, a ruler and a calculator.</li>
+            <li>The answers appear only after you finish the test.</li>
+            <li>Your choices are saved in this browser, so you can refresh the page.</li>
+          </ul>
+          <button class="btn-generate" id="start-btn">Start the test</button>
+        </div>`;
+      document.getElementById('start-btn').addEventListener('click', () => {
+        state.startedAt = Date.now();
+        save();
+        renderExam();
+        window.scrollTo(0, 0);
+      });
+    }
+
+    /* ── Questions ──────────────────────────── */
+    // Answers are written into the page only when the test is finished.
+    function mcqBody(q) {
+      const chosen = state.choices[q.id];
+      const options = q.options.map((text, i) => {
+        let cls = '', tag = '';
+        if (isFinished()) {
+          if (i === q.correct)   { cls = ' option--right'; tag = '<span class="option__tag">Correct answer</span>'; }
+          else if (i === chosen) { cls = ' option--wrong'; tag = '<span class="option__tag">Your answer</span>'; }
+        }
+        return `
+          <label class="option${cls}">
+            <input type="radio" name="q${q.id}" value="${i}" ${chosen === i ? 'checked' : ''} ${isFinished() ? 'disabled' : ''}>
+            <span class="option__letter">${LETTERS[i]}</span>
+            <span class="option__text">${text}</span>${tag}
+          </label>`;
+      }).join('');
+
+      let answer = '';
+      if (isFinished()) {
+        const verdict = chosen === undefined ? 'Not answered' : chosen === q.correct ? 'Correct' : 'Incorrect';
+        answer = `
+          <div class="answer-block visible">
+            <div class="answer-label">${verdict} · the answer is ${LETTERS[q.correct]}</div>
+            <div class="answer-text">${q.answer}</div>
+          </div>`;
+      }
+      return `
+        <div class="q-text">${q.question}</div>
+        ${image(q.diagram, q.diagramAlt)}
+        <div class="options" role="radiogroup" aria-label="Question ${q.id}">${options}</div>
+        ${answer}`;
+    }
+
+    function structuredBody(q) {
+      const parts = q.parts.map(p => {
+        const key = `${q.id}${p.label}`;
+        const answer = !isFinished() ? '' : `
+          <div class="answer-block visible">
+            <div class="answer-label">Mark scheme for (${p.label})</div>
+            <div class="answer-text">${image(p.answerDiagram, p.answerDiagramAlt)}${p.answer}</div>
+            <label class="self-mark">My mark:
+              <select data-key="${key}">
+                <option value="">–</option>
+                ${Array.from({ length: p.marks + 1 }, (_, n) =>
+                  `<option value="${n}" ${state.selfMarks[key] === n ? 'selected' : ''}>${n}</option>`).join('')}
+              </select> / ${p.marks}
+            </label>
+          </div>`;
+        return `
+          <div class="exam-part">
+            <span class="exam-part__label">(${p.label})</span>
+            <div class="exam-part__body">
+              <div class="q-text">${p.text} <span class="exam-part__marks">[${p.marks}]</span></div>
+              ${image(p.diagram, p.diagramAlt)}
+              ${answer}
+            </div>
+          </div>`;
+      }).join('');
+      return `
+        ${q.question ? `<div class="q-text">${q.question}</div>` : ''}
+        ${image(q.diagram, q.diagramAlt)}
+        ${q.note ? `<p class="q-note">${q.note}</p>` : ''}
+        ${parts}`;
+    }
+
+    function renderExam() {
+      const sections = PARTS.map(part => {
+        const qs = QUESTIONS.filter(q => q.part === part.id);
+        return `
+          <section>
+            <h2 class="exam-section__title">${part.title} <span>[${sumMarks(qs)} marks]</span></h2>
+            <p class="page-subtitle exam-section__hint">${part.hint}</p>
+            ${qs.map(q => `
+              <div class="question-card" id="q-${q.id}">
+                <div class="question-inner">
+                  <span class="q-number">${q.id}.</span>
+                  <div class="q-content">
+                    ${isFinished() ? `<span class="badge badge-topic">${q.category}</span>` : ''}
+                    ${q.type === 'mcq' ? mcqBody(q) : structuredBody(q)}
+                  </div>
+                </div>
+              </div>`).join('')}
+          </section>`;
+      }).join('');
+
+      main.innerHTML = (isFinished() ? '<div id="results"></div>' : '') + sections +
+        `<div class="test-footer" id="exam-footer"></div>`;
+
+      if (isFinished()) { renderResults(); renderRestart(); }
+      else renderFinish();
+      updateBar();
+      clearInterval(ticker);
+      if (!isFinished()) ticker = setInterval(updateBar, 1000);
+    }
+
+    /* ── Finishing ──────────────────────────── */
+    function renderFinish() {
+      const footer = document.getElementById('exam-footer');
+      footer.innerHTML = `
+        <button class="btn-generate" id="finish-btn">Finish the test</button>`;
+      document.getElementById('finish-btn').addEventListener('click', () => {
+        const missing = mcqs().filter(q => state.choices[q.id] === undefined).map(q => q.id);
+        footer.innerHTML = `
+          <p class="exam-confirm" role="alert">
+            ${missing.length ? `You have not answered question${missing.length > 1 ? 's' : ''} ${missing.join(', ')}. ` : ''}
+            Have you written your answers to Parts 1B and 2? You cannot change your choices after this.
+          </p>
+          <button class="btn-generate" id="confirm-btn">Yes, show the answers</button>
+          <button class="reveal-btn" id="back-btn">Keep working</button>`;
+        document.getElementById('confirm-btn').addEventListener('click', () => {
+          state.finishedAt = Date.now();
+          save();
+          renderExam();
+          window.scrollTo(0, 0);
+        });
+        document.getElementById('back-btn').addEventListener('click', renderFinish);
+      });
+    }
+
+    function renderRestart() {
+      const footer = document.getElementById('exam-footer');
+      footer.innerHTML = `<button class="reveal-btn" id="restart-btn">Clear my answers and start again</button>`;
+      document.getElementById('restart-btn').addEventListener('click', () => {
+        state = { startedAt: null, finishedAt: null, choices: {}, selfMarks: {} };
+        save();
+        document.getElementById('exam-bar').hidden = true;
+        renderStart();
+        window.scrollTo(0, 0);
+      });
+    }
+
+    function renderResults() {
+      const right = q => state.choices[q.id] === q.correct;
+      const score = mcqs().filter(right).length;
+      const written = Object.values(state.selfMarks).reduce((a, b) => a + b, 0);
+      const partCount = QUESTIONS.filter(q => q.parts).reduce((n, q) => n + q.parts.length, 0);
+      const marked = Object.keys(state.selfMarks).length;
+      const writtenMax = sumMarks(QUESTIONS) - mcqs().length;
+
+      const topics = [...new Set(mcqs().map(q => q.category))].map(topic => {
+        const qs = mcqs().filter(q => q.category === topic);
+        return `<tr><td>${topic}</td><td>${qs.filter(right).length} / ${qs.length}</td></tr>`;
+      }).join('');
+
+      document.getElementById('results').innerHTML = `
+        <div class="question-card exam-intro">
+          <h2 class="exam-section__title">Your result</h2>
+          <table>
+            <tr><td>Multiple choice</td><td id="mcq-score">${score} / ${mcqs().length}</td></tr>
+            <tr><td>Written answers (${marked} of ${partCount} parts marked by you)</td><td id="written-score">${written} / ${writtenMax}</td></tr>
+            <tr><th>Total</th><th id="total-score">${score + written} / ${sumMarks(QUESTIONS)}</th></tr>
+          </table>
+          <p>Compare your written answers with the mark schemes below and choose your mark for each part. The total is updated as you go.</p>
+          <h3 class="setup-label">Multiple choice by topic</h3>
+          <table>${topics}</table>
+        </div>`;
+    }
+
+    /* ── Timer and progress ─────────────────── */
+    function updateBar() {
+      document.getElementById('exam-bar').hidden = false;
+      const timer = document.getElementById('exam-timer');
+      const progress = document.getElementById('exam-progress');
+      if (isFinished()) {
+        timer.textContent = `Finished in ${clock(state.finishedAt - state.startedAt)}`;
+        timer.classList.remove('exam-timer--over');
+        progress.textContent = '';
+        return;
+      }
+      const left = state.startedAt + PAPER.minutes * 60000 - Date.now();
+      timer.textContent = left >= 0 ? `Time left ${clock(left)}` : `Time is up · ${clock(-left)} over`;
+      timer.classList.toggle('exam-timer--over', left < 0);
+      progress.textContent = `${Object.keys(state.choices).length} / ${mcqs().length} multiple choice answered`;
+    }
+
+    main.addEventListener('change', e => {
+      if (e.target.matches('.option input') && !isFinished()) {
+        state.choices[Number(e.target.name.slice(1))] = Number(e.target.value);
+        save();
+        updateBar();
+      } else if (e.target.matches('.self-mark select')) {
+        const { key } = e.target.dataset;
+        if (e.target.value === '') delete state.selfMarks[key];
+        else state.selfMarks[key] = Number(e.target.value);
+        save();
+        renderResults();
+      }
+    });
+
+    /* ── Init ───────────────────────────────── */
+    async function init() {
+      const params    = new URLSearchParams(window.location.search);
+      const gradeSlug = params.get('grade');
+      const topicSlug = params.get('topic');
+      const setId     = params.get('set');
+      storageKey = `exam:${gradeSlug}/${topicSlug}/${setId}`;
+
+      try {
+        const [manifest] = await Promise.all([
+          fetch('manifest.json').then(r => r.json()),
+          loadScript(`data/${gradeSlug}/${topicSlug}/${setId}.js`)
+        ]);
+        const grade = manifest.grades.find(g => g.slug === gradeSlug);
+        const topic = grade?.topics.find(t => t.slug === topicSlug);
+
+        document.documentElement.style.setProperty('--topic-color', topic?.color ?? '#6366f1');
+        const gradeLink = document.getElementById('bc-grade-link');
+        gradeLink.textContent = grade?.title ?? gradeSlug;
+        gradeLink.href = `grade.html?grade=${gradeSlug}`;
+        const topicLink = document.getElementById('bc-topic-link');
+        topicLink.textContent = topic?.title ?? topicSlug;
+        topicLink.href = `topic.html?grade=${gradeSlug}&slug=${topicSlug}`;
+        document.getElementById('bc-set').textContent = 'Set ' + setId.replace('set-', '');
+        document.getElementById('exam-title').textContent = PAPER.title;
+        document.title = `${PAPER.title} — Maths Practice`;
+
+        restore();
+        if (state.startedAt) renderExam();
+        else renderStart();
+      } catch (err) {
+        document.getElementById('exam-title').textContent = 'Error';
+        main.innerHTML = `<p class="empty">Could not load this test.<br><small>${err.message}</small></p>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
