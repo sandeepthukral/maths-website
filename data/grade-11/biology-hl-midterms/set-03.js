@@ -26,15 +26,15 @@ var QUESTIONS = [
     part: "1A",
     category: "Statistics",
     marks: 1,
-    question: "A student uses a <em>t</em>-test to compare the mean leaf area of plants grown in sun and in shade. What is the null hypothesis?",
+    question: "A student uses a <em>t</em>-test to compare the mean leaf area (μ) of plants grown in the sun and in the shade. Which row shows the null hypothesis (H₀) and the alternative hypothesis (H₁)?",
     options: [
-      "Light causes a change in leaf area",
-      "The mean leaf areas are different",
-      "The mean leaf area is larger in shade",
-      "The mean leaf areas are not different"
+      "H₀: μ sun < μ shade | H₁: μ sun > μ shade",
+      "H₀: μ sun > μ shade | H₁: μ sun = μ shade",
+      "H₀: μ sun ≠ μ shade | H₁: μ sun = μ shade",
+      "H₀: μ sun = μ shade | H₁: μ sun ≠ μ shade"
     ],
     correct: 3,
-    answer: "A null hypothesis states that there is <strong>no</strong> difference (or no association), and the test shows whether it can be rejected. The statement that the means are different is the alternative hypothesis. The other two are predictions about the result or its cause."
+    answer: "The null hypothesis always states that there is <strong>no</strong> difference between the population means (μ), so H₀ has the equals sign. The alternative hypothesis states that the means are different. If <em>p</em> is less than 0.05, H₀ is rejected."
   },
   {
     id: 3,
@@ -42,15 +42,15 @@ var QUESTIONS = [
     part: "1A",
     category: "Statistics",
     marks: 1,
-    question: "A student measures the mass of a growing seedling every day for 14 days. How should the results be plotted?",
+    question: "The numbers of eggs in nine nests were 3, 4, 4, 5, 5, 5, 6, 6 and 24. Which pair of measures best describes a typical nest and the spread of these data?",
     options: [
-      "A line graph with time on the <em>x</em>-axis and mass on the <em>y</em>-axis",
-      "A line graph with mass on the <em>x</em>-axis and time on the <em>y</em>-axis",
-      "A bar graph with mass on the <em>x</em>-axis and time on the <em>y</em>-axis",
-      "A bar graph with time on the <em>x</em>-axis and mass on the <em>y</em>-axis"
+      "Median and interquartile range",
+      "Mode and range",
+      "Mean and range",
+      "Mean and standard deviation"
     ],
     correct: 0,
-    answer: "Time and mass are both <strong>continuous</strong> data: they can take any value in a range. Continuous data are shown on a line graph. The independent variable (time) goes on the <em>x</em>-axis and the dependent variable (mass, which is measured) goes on the <em>y</em>-axis. Bar graphs are for <strong>discontinuous</strong> data in categories, such as blood groups."
+    answer: "The value 24 is an <strong>outlier</strong>. It pulls the mean up to 62 ÷ 9 = 6.9, which is more than in eight of the nine nests. It also makes the range (21) and the standard deviation large. The median (5) and the interquartile range depend on the middle of the data, so an extreme value hardly affects them. The mode is also 5, but the range beside it is distorted."
   },
   {
     id: 4,
@@ -60,9 +60,9 @@ var QUESTIONS = [
     marks: 1,
     question: "A horse has 64 chromosomes in each body cell and a donkey has 62. They can produce a mule. Which row is correct for the mule?",
     options: [
-      "64 chromosomes, usually fertile",
-      "63 chromosomes, usually fertile",
       "126 chromosomes, usually infertile",
+      "63 chromosomes, usually fertile",
+      "64 chromosomes, usually fertile",
       "63 chromosomes, usually infertile"
     ],
     correct: 3,
@@ -74,15 +74,15 @@ var QUESTIONS = [
     part: "1A",
     category: "A3.1 Diversity of organisms",
     marks: 1,
-    question: "What accounts for most of the differences between the genomes of two people?",
+    question: "Use the key to identify an animal that has six legs and two pairs of transparent wings.<table><tr><td>1. Wings present</td><td>go to 2</td></tr><tr><td>&nbsp;&nbsp;&nbsp;&nbsp;Wings absent</td><td>go to 3</td></tr><tr><td>2. One pair of wings</td><td>species P</td></tr><tr><td>&nbsp;&nbsp;&nbsp;&nbsp;Two pairs of wings</td><td>go to 4</td></tr><tr><td>3. Six legs</td><td>species Q</td></tr><tr><td>&nbsp;&nbsp;&nbsp;&nbsp;Eight legs</td><td>species R</td></tr><tr><td>4. Wings covered in coloured scales</td><td>species S</td></tr><tr><td>&nbsp;&nbsp;&nbsp;&nbsp;Wings transparent</td><td>species T</td></tr></table>",
     options: [
-      "Differences in which genes are present",
-      "Differences in the number of chromosomes",
-      "Differences in single bases at certain positions",
-      "Differences in the order of the genes on the chromosomes"
+      "Species P",
+      "Species Q",
+      "Species S",
+      "Species T"
     ],
-    correct: 2,
-    answer: "Members of a species share most of their genome. The variation is mainly in <strong>single-nucleotide polymorphisms (SNPs)</strong>: positions where one base differs between people. Humans share the same genes, in the same order, on the same number of chromosomes. People usually differ in the <strong>alleles</strong> they have, not in which genes they have."
+    correct: 3,
+    answer: "This is a <strong>dichotomous key</strong>: each step gives two choices. Wings are present, so go to 2. There are two pairs, so go to 4. The wings are transparent, so it is <strong>species T</strong>. Species Q also has six legs, but step 3 is reached only by animals without wings. Always start at step 1 and follow the numbers."
   },
   {
     id: 6,
@@ -92,8 +92,8 @@ var QUESTIONS = [
     marks: 1,
     question: "Two populations of a bird have been separated on different islands for thousands of years. Why can it be difficult to decide whether they are now two species?",
     options: [
-      "Species that live on islands cannot be given binomial names",
       "Their chromosome numbers must be equal, because they had a common ancestor",
+      "Species that live on islands cannot be given binomial names",
       "Speciation is gradual, so there is no exact moment when one species becomes two",
       "Populations on different islands cannot mutate independently"
     ],
@@ -108,12 +108,12 @@ var QUESTIONS = [
     marks: 1,
     question: "The number of amino acid differences in one protein was: E and F, 2; E and G, 9; F and G, 9; E and H, 15; F and H, 15; G and H, 15. Which grouping shows the relationships? (The innermost brackets show the closest relatives.)",
     options: [
+      "((E, F), (G, H))",
       "(((G, H), F), E)",
       "(((E, F), G), H)",
-      "(((E, G), F), H)",
-      "((E, F), (G, H))"
+      "(((E, G), F), H)"
     ],
-    correct: 1,
+    correct: 2,
     answer: "The fewer the differences, the more recent the common ancestor. E and F (2 differences) are the closest pair. G is next, with 9 differences from both. H is the most distant, with 15 differences from all the others. In ((E, F), (G, H)), G and H would be closest relatives, but they differ by 15, which is more than G differs from E or F."
   },
   {
@@ -126,10 +126,10 @@ var QUESTIONS = [
     diagram: "data/grade-11/biology-hl-midterms/img/set-03-clad3.svg",
     diagramAlt: "Cladogram of species 1 to 6. 1 and 2 join first, then 3 joins them. 4 and 5 join each other, and then meet the branch of 1, 2 and 3. Species 6 branches off at the root.",
     options: [
-      "3 and 4",
-      "1, 2 and 3",
       "2 and 3",
-      "1, 2, 3 and 4"
+      "1, 2 and 3",
+      "1, 2, 3 and 4",
+      "3 and 4"
     ],
     correct: 1,
     answer: "A clade must contain a common ancestor and <strong>all</strong> of its descendants. Species 1, 2 and 3 are all the descendants of one node. The common ancestor of 2 and 3 is also an ancestor of 1, so leaving out 1 is wrong. The common ancestor of 3 and 4 is also the ancestor of 1, 2 and 5. The group 1, 2, 3 and 4 leaves out 5. <strong>Tip:</strong> imagine cutting one branch. Everything that falls off is a clade."
@@ -156,15 +156,15 @@ var QUESTIONS = [
     part: "1A",
     category: "A1.1 Water",
     marks: 1,
-    question: "Which substance cannot be transported simply dissolved in blood plasma?",
+    question: "Which of these substances dissolve easily in water?<br>I. Glucose<br>II. Oestradiol (a steroid)<br>III. Sodium ions",
     options: [
-      "Sodium ions",
-      "Amino acids",
-      "Cholesterol",
-      "Glucose"
+      "I only",
+      "I and III only",
+      "II and III only",
+      "I, II and III"
     ],
-    correct: 2,
-    answer: "Water dissolves polar molecules and ions. Glucose (polar) and sodium ions (charged) dissolve easily, and amino acids have charged amine and carboxyl groups. Cholesterol is a <strong>hydrophobic</strong> steroid, so it is carried inside lipoproteins, which have a hydrophilic outer surface."
+    correct: 1,
+    answer: "Water is a polar solvent, so it dissolves <strong>polar</strong> molecules and <strong>ions</strong>. Glucose has many polar –OH groups, and water molecules surround charged sodium ions. Steroids are mostly hydrocarbon and hydrophobic, so they are only sparingly soluble in water. They can pass through the phospholipid bilayer instead."
   },
   {
     id: 11,
@@ -174,12 +174,12 @@ var QUESTIONS = [
     marks: 1,
     question: "The temperature of a large lake changes less between day and night than the temperature of the air above it. Which property of water explains this?",
     options: [
-      "High viscosity and density",
-      "High surface tension",
       "High thermal conductivity",
-      "High specific heat capacity"
+      "High specific heat capacity",
+      "High surface tension",
+      "High viscosity and density"
     ],
-    correct: 3,
+    correct: 1,
     answer: "Specific heat capacity is the energy needed to raise the temperature of 1 kg of a substance by 1 °C. It is high in water because many <strong>hydrogen bonds</strong> must be broken for the molecules to move faster. Thermal conductivity is about how fast heat passes through water, not how much its temperature changes. Water therefore warms and cools slowly, which gives aquatic organisms a stable habitat."
   },
   {
@@ -191,11 +191,11 @@ var QUESTIONS = [
     question: "The black-throated loon is a diving bird. Its bones are more solid than those of most birds. What is the advantage of this?",
     options: [
       "It increases the thermal conductivity of the bird’s feathers",
-      "It reduces buoyancy, so the bird can dive more easily",
       "It reduces the viscosity of the water around the bird",
-      "It increases buoyancy, so the bird can float more easily"
+      "It increases buoyancy, so the bird can float more easily",
+      "It reduces buoyancy, so the bird can dive more easily"
     ],
-    correct: 1,
+    correct: 3,
     answer: "Buoyancy is the upward force of water on the body. Most birds have light, air-filled bones, which help flight but make it hard to stay under water. Heavier, solid bones make the loon <strong>denser</strong> and reduce this effect. An animal’s bones cannot change the viscosity of water. Higher thermal conductivity would increase heat loss, which is a disadvantage."
   },
   {
@@ -208,8 +208,8 @@ var QUESTIONS = [
     options: [
       "Three ester bonds and three water molecules",
       "Two ester bonds and two water molecules",
-      "Three glycosidic bonds and three water molecules",
-      "Three ester bonds and one water molecule"
+      "Three ester bonds and one water molecule",
+      "Three glycosidic bonds and three water molecules"
     ],
     correct: 0,
     answer: "Glycerol has three –OH groups. Each reacts with the –COOH group of a fatty acid in a condensation reaction. That gives one <strong>ester bond</strong> and one water molecule each time: three of each in total. Glycosidic bonds join sugars. Two ester bonds to fatty acids are found in a phospholipid, where phosphate takes the third position."
@@ -220,15 +220,15 @@ var QUESTIONS = [
     part: "1A",
     category: "B1.1 Carbohydrates and lipids",
     marks: 1,
-    question: "Which formula represents a polyunsaturated fatty acid?",
+    question: "Red blood cells have ABO antigens on their surface. What type of molecule are these antigens part of, and what is their role?",
     options: [
-      "C<sub>18</sub>H<sub>34</sub>O<sub>2</sub>",
-      "C<sub>18</sub>H<sub>32</sub>O<sub>2</sub>",
-      "C<sub>16</sub>H<sub>32</sub>O<sub>2</sub>",
-      "C<sub>18</sub>H<sub>36</sub>O<sub>2</sub>"
+      "Steroids, used to transport oxygen",
+      "Phospholipids, used in cell–cell recognition",
+      "Glycoproteins, used in cell–cell recognition",
+      "Glycoproteins, used to store energy"
     ],
-    correct: 1,
-    answer: "A saturated fatty acid has the formula C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>. With 18 carbons that is C<sub>18</sub>H<sub>36</sub>O<sub>2</sub>. Each C=C double bond removes <strong>two</strong> hydrogen atoms. C<sub>18</sub>H<sub>34</sub>O<sub>2</sub> has one double bond (monounsaturated) and C<sub>18</sub>H<sub>32</sub>O<sub>2</sub> has two (polyunsaturated). C<sub>16</sub>H<sub>32</sub>O<sub>2</sub> fits the saturated formula with 16 carbons."
+    correct: 2,
+    answer: "A <strong>glycoprotein</strong> is a protein with a short carbohydrate chain attached. The chain sticks out from the cell surface, and other cells can recognise it. The A, B and O antigens differ in this carbohydrate. If blood of the wrong type is given, the immune system recognises the antigens as foreign. Oxygen is carried by haemoglobin inside the cell."
   },
   {
     id: 15,
@@ -238,12 +238,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Which statement about <em>trans</em> fatty acids is correct?",
     options: [
-      "They are unsaturated but have straight chains, and eating a lot raises the risk of heart disease",
       "They are unsaturated and have bent chains, so they lower the risk of heart disease",
       "They are saturated and have bent chains, so they are liquid at room temperature",
+      "They are unsaturated but have straight chains, and eating a lot raises the risk of heart disease",
       "They are saturated and have straight chains, and they are essential in the diet"
     ],
-    correct: 0,
+    correct: 2,
     answer: "<em>Trans</em> fatty acids <strong>do</strong> have a double bond, so they are unsaturated. The hydrogen atoms are on opposite sides of the double bond, so the chain stays nearly straight and packs closely, like a saturated fatty acid. That is why <em>trans</em> fats are usually solid at room temperature. High intake is linked to more LDL cholesterol in the blood and to coronary heart disease. Bent chains are found in <em>cis</em> fatty acids."
   },
   {
@@ -288,12 +288,12 @@ var QUESTIONS = [
     marks: 1,
     question: "A soluble globular enzyme contains several amino acids with hydrocarbon R-groups. Where are most of these amino acids found?",
     options: [
-      "In the centre of the molecule, away from water",
       "Attached to the enzyme by hydrogen bonds",
       "On the outer surface, in contact with water",
-      "Only at the two ends of the polypeptide"
+      "Only at the two ends of the polypeptide",
+      "In the centre of the molecule, away from water"
     ],
-    correct: 0,
+    correct: 3,
     answer: "Hydrocarbon R-groups are non-polar and <strong>hydrophobic</strong>. When the protein folds in water they cluster in the centre, and the hydrophilic R-groups face outwards, which keeps the enzyme soluble. In a membrane protein it can be the opposite: hydrophobic R-groups are on the surface that touches the fatty acid tails. All amino acids in the chain are joined by peptide bonds."
   },
   {
@@ -302,15 +302,17 @@ var QUESTIONS = [
     part: "1A",
     category: "A1.2 Nucleic acids",
     marks: 1,
-    question: "Which carbon atoms of the sugar are attached to the base and to the phosphate group in a single nucleotide?",
+    question: "The diagram shows a DNA nucleotide at the growing end of a strand. At which position is the next nucleotide added?",
+    diagram: "data/grade-11/biology-hl-midterms/img/set-03-nucleotide.svg",
+    diagramAlt: "Diagram of a nucleotide. A pentagon-shaped sugar has a base attached at W, an H at X, an OH at Y, and a carbon Z that is attached to a phosphate group.",
     options: [
-      "Base on carbon 3′, phosphate on carbon 5′",
-      "Base on carbon 1′, phosphate on carbon 2′",
-      "Base on carbon 1′, phosphate on carbon 5′",
-      "Base on carbon 5′, phosphate on carbon 1′"
+      "W",
+      "X",
+      "Y",
+      "Z"
     ],
     correct: 2,
-    answer: "In a pentose sugar, the <strong>base</strong> is attached to carbon 1′ and the <strong>phosphate</strong> to carbon 5′. Carbon 3′ has the –OH group to which the next nucleotide is added. Carbon 2′ is where DNA and RNA differ: –H in deoxyribose and –OH in ribose."
+    answer: "Y is carbon <strong>3′</strong>, which has the free –OH group. The phosphate of the next nucleotide bonds here, so strands grow in the 5′ to 3′ direction. W is carbon 1′, which holds the base. X is carbon 2′, which has –H in deoxyribose and –OH in ribose. Z is carbon 5′, which already holds this nucleotide’s own phosphate."
   },
   {
     id: 20,
@@ -320,12 +322,12 @@ var QUESTIONS = [
     marks: 1,
     question: "The genetic code is the same, with only small exceptions, in all known organisms. What is this evidence for?",
     options: [
+      "All life shares a common ancestor",
       "The genetic code is degenerate",
       "All organisms have the same number of genes",
-      "Mutations do not occur in ribosomes",
-      "All life shares a common ancestor"
+      "Mutations do not occur in ribosomes"
     ],
-    correct: 3,
+    correct: 0,
     answer: "There is no obvious chemical reason why a certain codon must mean a certain amino acid. The best explanation for a shared, <strong>universal</strong> code is that it was inherited from one common ancestor. Degeneracy (several codons for one amino acid) is a different feature of the code. The number of genes differs widely between organisms."
   },
   {
@@ -334,15 +336,15 @@ var QUESTIONS = [
     part: "1A",
     category: "A1.2 Nucleic acids",
     marks: 1,
-    question: "Four double-stranded DNA molecules are heated slowly. The sequence of one strand of each is given. Which molecule needs the highest temperature to separate its strands?",
+    question: "An early hypothesis said that DNA is a repeating sequence of the same four bases. Chargaff found that human DNA has about 31% adenine, 31% thymine, 19% guanine and 19% cytosine. Why did data like these falsify the hypothesis?",
     options: [
-      "5′–GCGGCATCGC–3′",
-      "5′–AATTGCCATG–3′",
-      "5′–TTAGCATATA–3′",
-      "5′–ATGCATTACG–3′"
+      "The four bases are not present in equal amounts",
+      "The amount of adenine is equal to the amount of thymine",
+      "The four percentages add up to 100%",
+      "The bases in DNA are not the same as those in RNA"
     ],
     correct: 0,
-    answer: "A–T pairs have two hydrogen bonds and G–C pairs have three, so DNA with more <strong>G–C pairs</strong> is more stable. The numbers of G or C in the ten bases are: GCGGCATCGC, 8; ATGCATTACG, 4; TTAGCATATA, 2; AATTGCCATG, 4. The first has the most hydrogen bonds: (8 × 3) + (2 × 2) = 28."
+    answer: "This was the <strong>tetranucleotide hypothesis</strong>. If the same four bases were repeated again and again, each would make up 25%. Values of 31% and 19% show that this is false. A = T and G = C is true, and it later supported base pairing, but it would also be true with 25% of each, so it does not falsify the hypothesis. One clear result can falsify a hypothesis, but no number of results can prove it for certain."
   },
   {
     id: 22,
@@ -353,9 +355,9 @@ var QUESTIONS = [
     question: "Why do DNA fragments move through the gel in electrophoresis?",
     options: [
       "They are negatively charged, so they move towards the positive electrode",
-      "They are positively charged, so they move towards the negative electrode",
       "They are moved by DNA polymerase along the gel",
-      "They are pulled down by gravity, and the heaviest move fastest"
+      "They are pulled down by gravity, and the heaviest move fastest",
+      "They are positively charged, so they move towards the negative electrode"
     ],
     correct: 0,
     answer: "The phosphate groups give DNA a <strong>negative</strong> charge. In an electric field the fragments move to the positive electrode. The gel acts as a sieve, so <strong>smaller</strong> fragments move further in the same time. This separates the fragments by length."
@@ -368,12 +370,12 @@ var QUESTIONS = [
     marks: 1,
     question: "A drug blocks DNA ligase in dividing bacteria. What would build up in the cells?",
     options: [
-      "Double helices that have not been separated by helicase",
-      "Short lengths of new DNA that are not joined together",
       "Leading strands with no DNA nucleotides",
-      "RNA primers with no DNA attached"
+      "RNA primers with no DNA attached",
+      "Short lengths of new DNA that are not joined together",
+      "Double helices that have not been separated by helicase"
     ],
-    correct: 1,
+    correct: 2,
     answer: "DNA ligase joins the <strong>Okazaki fragments</strong> of the lagging strand by sealing the gaps in the sugar–phosphate backbone. Without it the fragments are made but stay separate. Separating the helix is done by helicase, adding primers by primase, and adding nucleotides by DNA polymerase III. None of these is blocked."
   },
   {
@@ -384,12 +386,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Part of a template strand of DNA is 3′–ATGCC–5′. Which new strand is made during replication?",
     options: [
-      "5′–UACGG–3′",
+      "5′–TACGG–3′",
       "3′–TACGG–5′",
       "5′–GGCAT–3′ made in the 3′ to 5′ direction",
-      "5′–TACGG–3′"
+      "5′–UACGG–3′"
     ],
-    correct: 3,
+    correct: 0,
     answer: "The new strand is complementary (A–T, G–C) and <strong>antiparallel</strong>: opposite the 3′ end of the template is the 5′ end of the new strand. DNA polymerase III builds it in the 5′ to 3′ direction, giving 5′–TACGG–3′. The strand labelled 3′–TACGG–5′ would be parallel to the template. Uracil is found in RNA, not DNA. DNA is never made in the 3′ to 5′ direction."
   },
   {
@@ -398,15 +400,17 @@ var QUESTIONS = [
     part: "1A",
     category: "D1.2 Protein synthesis",
     marks: 1,
-    question: "In which order does a tRNA pass through the sites of the ribosome during elongation?",
+    question: "The diagram shows a ribosome during elongation. Which row describes what happens at sites 1 and 3?",
+    diagram: "data/grade-11/biology-hl-midterms/img/set-03-ribosome.svg",
+    diagramAlt: "Ribosome on an mRNA drawn from 5 prime at the left to 3 prime at the right. The large subunit has three sites numbered 1, 2 and 3 from left to right. The growing polypeptide is attached at site 2.",
     options: [
-      "A site → E site → P site",
-      "P site → A site → E site",
-      "A site → P site → E site",
-      "E site → P site → A site"
+      "Site 1: tRNA without an amino acid leaves | Site 3: tRNA with an amino acid arrives",
+      "Site 1: the start codon is recognised | Site 3: the polypeptide is released",
+      "Site 1: the mRNA is transcribed | Site 3: the peptide bond is broken",
+      "Site 1: tRNA with an amino acid arrives | Site 3: tRNA without an amino acid leaves"
     ],
-    correct: 2,
-    answer: "A tRNA with its amino acid enters at the <strong>A</strong> site. A peptide bond forms between its amino acid and the growing chain. The ribosome then moves along the mRNA by one codon, so the tRNA is now in the <strong>P</strong> site, holding the polypeptide. After the next step it is in the <strong>E</strong> (exit) site and leaves. The first tRNA (the initiator) is the exception: it starts in the P site."
+    correct: 0,
+    answer: "The ribosome moves along the mRNA towards the <strong>3′</strong> end, so new tRNAs arrive on that side. Site 3 is the <strong>A</strong> site, where a tRNA brings the next amino acid. Site 2 is the <strong>P</strong> site, which holds the growing polypeptide. Site 1 is the <strong>E</strong> (exit) site, where the empty tRNA leaves. Each tRNA passes through A, then P, then E."
   },
   {
     id: 26,
@@ -433,9 +437,9 @@ var QUESTIONS = [
     question: "What is the role of proteasomes in cells?",
     options: [
       "They break down proteins that are damaged or not needed",
-      "They remove introns from pre-mRNA",
       "They join amino acids together to form new proteins",
-      "They carry proteins from the ribosome to the cell membrane"
+      "They carry proteins from the ribosome to the cell membrane",
+      "They remove introns from pre-mRNA"
     ],
     correct: 0,
     answer: "Proteins do not last for ever. Proteasomes break down proteins that are damaged or no longer needed, and the <strong>amino acids are recycled</strong> to make new proteins. This helps to keep the proteome working properly. Ribosomes join amino acids, and spliceosomes remove introns."
@@ -448,12 +452,12 @@ var QUESTIONS = [
     marks: 1,
     question: "The normal mRNA sequence is 5′–AUG CCU GAG AAG–3′. After a mutation it is 5′–AUG CCG AGA AG–3′. What type of mutation has occurred?",
     options: [
-      "Deletion of one base",
-      "Substitution of one base",
       "Insertion of one base",
-      "Deletion of one codon"
+      "Deletion of one codon",
+      "Substitution of one base",
+      "Deletion of one base"
     ],
-    correct: 0,
+    correct: 3,
     answer: "Write the sequences without gaps: AUGCCUGAGAAG has 12 bases and AUGCCGAGAAG has 11. The <strong>U</strong> after AUGCC is missing. All the codons after that point are read differently, so this is a frameshift. A substitution would keep 12 bases, an insertion would give 13, and losing a codon would leave 9."
   },
   {
@@ -464,12 +468,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Some DNA sequences are almost identical in a very wide range of species. What is one hypothesis for these highly conserved sequences?",
     options: [
-      "They are found only in species that evolved recently",
-      "They mutate faster than other sequences, so changes are cancelled out",
       "They are copied without DNA polymerase, so errors cannot occur",
-      "They have essential functions, so most changes are removed by natural selection"
+      "They have essential functions, so most changes are removed by natural selection",
+      "They are found only in species that evolved recently",
+      "They mutate faster than other sequences, so changes are cancelled out"
     ],
-    correct: 3,
+    correct: 1,
     answer: "If a sequence is essential, for example for making ribosomes, most mutations in it are harmful and are eliminated by <strong>natural selection</strong>. A second hypothesis is that these sequences have a <strong>slower</strong> mutation rate. All DNA is replicated by DNA polymerase. Being shared by very different species suggests that the sequences are very old, not recent."
   },
   {
@@ -480,12 +484,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Three bases are inserted between two codons in the middle of a coding sequence. They do not form a stop codon. What is the effect on the polypeptide?",
     options: [
-      "Every amino acid after the insertion is changed",
-      "There is no effect, because the genetic code is degenerate",
       "One amino acid is added, and the rest are unchanged",
+      "There is no effect, because the genetic code is degenerate",
+      "Every amino acid after the insertion is changed",
       "The polypeptide ends at the insertion"
     ],
-    correct: 2,
+    correct: 0,
     answer: "Codons are read in groups of three. Inserting exactly three bases between two codons adds <strong>one new codon</strong>, and the reading frame after it stays the same. Inserting one or two bases would cause a frameshift, changing every amino acid after that point. The polypeptide may still work badly if the extra amino acid affects its shape."
   },
   {
@@ -496,12 +500,12 @@ var QUESTIONS = [
     marks: 1,
     question: "The mRNA of gene P lasts for 20 hours in a cell and the mRNA of gene Q lasts for 20 minutes. Both genes are transcribed at the same rate. What is the most likely result?",
     options: [
-      "More protein is made from gene Q, because its mRNA is used faster",
-      "The same amount of each protein is made, because transcription is equal",
+      "No protein is made from gene Q, because its mRNA has no start codon",
       "More protein is made from gene P, because its mRNA is translated for longer",
-      "No protein is made from gene Q, because its mRNA has no start codon"
+      "The same amount of each protein is made, because transcription is equal",
+      "More protein is made from gene Q, because its mRNA is used faster"
     ],
-    correct: 2,
+    correct: 1,
     answer: "Gene expression can be controlled <strong>after</strong> transcription by the breakdown of mRNA. Each mRNA can be translated many times until nucleases break it down. An mRNA that lasts longer gives more protein. Equal transcription does not mean equal amounts of protein. Nothing in the question suggests that the start codon is missing."
   },
   {
@@ -512,10 +516,10 @@ var QUESTIONS = [
     marks: 1,
     question: "Patterns of DNA methylation are very similar in 3-year-old identical (monozygotic) twins, but differ more in 50-year-old identical twins. What does this suggest?",
     options: [
-      "Methylation changes the base sequence of the twins’ genes",
+      "Epigenetic tags are fixed at birth",
       "Environment and lifestyle affect epigenetic tags over a lifetime",
-      "The twins did not develop from the same zygote",
-      "Epigenetic tags are fixed at birth"
+      "Methylation changes the base sequence of the twins’ genes",
+      "The twins did not develop from the same zygote"
     ],
     correct: 1,
     answer: "Monozygotic twins come from one zygote, so they start with the same genome. Differences that build up with age are therefore mostly due to different <strong>environments</strong>, such as diet, smoking or pollution, together with random changes. This is why these twins are useful in research. Methylation does not change the base sequence. If tags were fixed at birth, the older twins would still match."
@@ -528,12 +532,12 @@ var QUESTIONS = [
     marks: 1,
     question: "A researcher wants to find out which genes are being expressed in leaf cells at one moment. What should be analysed?",
     options: [
-      "The mRNA molecules in the cells",
       "The length of the telomeres in the cells",
-      "The number of chromosomes in the cells",
-      "The complete DNA sequence of the cells"
+      "The complete DNA sequence of the cells",
+      "The mRNA molecules in the cells",
+      "The number of chromosomes in the cells"
     ],
-    correct: 0,
+    correct: 2,
     answer: "A gene that is being expressed is transcribed, so its mRNA is present. All of the RNA in a cell is its <strong>transcriptome</strong>, and it changes with the type of cell and the conditions. The complete DNA sequence is the genome. It shows which genes the plant <strong>has</strong>, and it is the same in leaf and root cells. Chromosome number and telomere length do not show which genes are active."
   },
   {
@@ -541,19 +545,13 @@ var QUESTIONS = [
     type: "structured",
     part: "1B",
     category: "D1.3 Mutation and gene editing",
-    marks: 5,
+    marks: 3,
     parts: [
       {
         label: "a",
         marks: 3,
         text: "Outline how CRISPR–Cas9 can be used to edit a gene.",
         answer: "<p>Any three of:</p><ul><li>a guide RNA is made with a sequence complementary to the target DNA <b>[1]</b></li><li>the guide RNA attaches to the Cas9 enzyme and leads it to the target sequence <b>[1]</b></li><li>Cas9 cuts both strands of the DNA <b>[1]</b></li><li>the cell repairs the cut, and the gene can be knocked out, or a new sequence can be inserted if a DNA template is supplied <b>[1]</b></li></ul>"
-      },
-      {
-        label: "b",
-        marks: 2,
-        text: "Distinguish between the effects of a mutation in a germ cell and a mutation in a somatic cell.",
-        answer: "<ul><li>a mutation in a germ cell can be passed to offspring through gametes (and is then in every cell of the offspring), whereas a mutation in a somatic cell is not inherited <b>[1]</b></li><li>a somatic mutation affects only the cell and the cells formed from it by mitosis, and it may cause cancer, whereas germ cell mutations add to the variation in the population / can cause genetic disease in the offspring <b>[1]</b></li></ul><p><strong>Exam tip:</strong> for “distinguish”, use words such as “whereas” so that each sentence covers both cases.</p>"
       }
     ]
   },
@@ -562,21 +560,15 @@ var QUESTIONS = [
     type: "structured",
     part: "1B",
     category: "A1.2 Nucleic acids",
-    marks: 6,
+    marks: 3,
     parts: [
       {
         label: "a",
-        marks: 4,
-        text: "Draw a labelled diagram of a short section of DNA with two base pairs. Simple shapes may be used for the parts of each nucleotide.",
+        marks: 3,
+        text: "Draw a labelled diagram of a short section of DNA with two base pairs. Use circles, pentagons and rectangles for the parts of each nucleotide.",
         answerDiagram: "data/grade-11/biology-hl-midterms/img/set-03-dna.svg",
         answerDiagramAlt: "Diagram of two DNA strands with circles for phosphate, pentagons for deoxyribose and rectangles for the bases. One A–T pair and one G–C pair are joined by dashed lines, and the strands run in opposite directions",
-        answer: "<ul><li>nucleotides drawn with phosphate, deoxyribose and base correctly attached and labelled <b>[1]</b></li><li>sugar–phosphate backbone: the phosphate of one nucleotide joined to the sugar of the next by a covalent bond, on both strands <b>[1]</b></li><li>complementary base pairs, A with T and G with C, joined by (two and three) hydrogen bonds <b>[1]</b></li><li>antiparallel strands, shown by the 5′ and 3′ ends or by the sugars being drawn upside down on one strand <b>[1]</b></li></ul>"
-      },
-      {
-        label: "b",
-        marks: 2,
-        text: "Explain how the results of the Hershey–Chase experiment showed that DNA is the genetic material.",
-        answer: "<p>Any two of:</p><ul><li>viruses were grown so that either the DNA (<sup>32</sup>P) or the protein (<sup>35</sup>S) was radioactive <b>[1]</b></li><li>after infection, the <sup>32</sup>P was found (mostly) inside the bacteria, while the <sup>35</sup>S stayed outside <b>[1]</b></li><li>the material that entered the bacteria caused new viruses to be made, so DNA carries the genetic information <b>[1]</b></li></ul>"
+        answer: "<p>Any three of:</p><ul><li>nucleotides drawn with phosphate (circle), deoxyribose (pentagon) and base (rectangle) correctly attached and labelled <b>[1]</b></li><li>backbone: the phosphate of one nucleotide joined to the sugar of the next by a covalent bond, on both strands <b>[1]</b></li><li>complementary base pairs, A with T and G with C, joined by hydrogen bonds <b>[1]</b></li><li>antiparallel strands, shown by the 5′ and 3′ ends or by the sugars being drawn upside down on one strand <b>[1]</b></li></ul><p>You do not need to draw the helix or remember the number of hydrogen bonds in each pair.</p>"
       }
     ]
   },
@@ -584,19 +576,70 @@ var QUESTIONS = [
     id: 36,
     type: "structured",
     part: "1B",
-    category: "A3.1 Diversity of organisms",
-    marks: 4,
+    category: "B1.1 Carbohydrates and lipids",
+    marks: 3,
     parts: [
       {
         label: "a",
-        marks: 4,
-        text: "Discuss the limitations of the biological species concept.",
-        answer: "<p>Any four of:</p><ul><li>the concept defines a species as a group of organisms that can interbreed and produce fertile offspring <b>[1]</b></li><li>it cannot be applied to organisms that reproduce only asexually, for example many bacteria <b>[1]</b></li><li>it cannot be tested for fossils / extinct species <b>[1]</b></li><li>some different species can interbreed and have fertile hybrids <b>[1]</b></li><li>horizontal gene transfer moves genes between bacterial species, so the boundaries are not clear <b>[1]</b></li><li>separated populations diverge gradually, so it is hard to decide when they have become different species / they never meet, so interbreeding cannot be observed <b>[1]</b></li></ul><p><strong>Exam tip:</strong> start with the definition, then give each limitation with an example.</p>"
+        marks: 3,
+        text: "Explain why phospholipids form a bilayer in water.",
+        answer: "<ul><li>phospholipids are amphipathic: part of the molecule is hydrophilic and part is hydrophobic <b>[1]</b></li><li>the hydrophilic phosphate heads are attracted to water, so they face the water on both sides <b>[1]</b></li><li>the hydrophobic fatty acid tails are not attracted to water, so they face each other in the middle <b>[1]</b></li></ul>"
       }
     ]
   },
   {
     id: 37,
+    type: "structured",
+    part: "1B",
+    category: "A3.1 Diversity of organisms",
+    marks: 2,
+    parts: [
+      {
+        label: "a",
+        marks: 2,
+        text: "Outline two limitations of the biological species concept.",
+        answer: "<p>Any two of:</p><ul><li>it cannot be applied to organisms that reproduce only asexually, such as many bacteria <b>[1]</b></li><li>it cannot be tested for fossils / extinct species <b>[1]</b></li><li>some different species can interbreed and have fertile hybrids <b>[1]</b></li><li>horizontal gene transfer moves genes between bacterial species <b>[1]</b></li><li>separated populations diverge gradually, so it is hard to decide when they have become different species <b>[1]</b></li></ul>"
+      }
+    ]
+  },
+  {
+    id: 38,
+    type: "structured",
+    part: "1B",
+    category: "Statistics",
+    marks: 2,
+    parts: [
+      {
+        label: "a",
+        marks: 2,
+        text: "The heights of a group of seedlings have a lower quartile (Q1) of 14 mm and an upper quartile (Q3) of 22 mm. The tallest seedling is 36 mm. Determine whether this seedling is an outlier. Show your working.",
+        answer: "<ul><li>IQR = 22 − 14 = 8 mm, so the upper limit is Q3 + 1.5 × IQR = 22 + 12 = 34 mm <b>[1]</b></li><li>36 mm is above 34 mm, so it is an outlier <b>[1]</b></li></ul>"
+      }
+    ]
+  },
+  {
+    id: 39,
+    type: "structured",
+    part: "1B",
+    category: "D2.2 Gene expression",
+    marks: 2,
+    parts: [
+      {
+        label: "a",
+        marks: 1,
+        text: "State one factor in the environment that can change the methylation of DNA in human cells.",
+        answer: "<ul><li>air pollution <b>[1]</b> (accept other correct factors, such as smoking or diet)</li></ul>"
+      },
+      {
+        label: "b",
+        marks: 1,
+        text: "Outline the effect of methylation in the promoter on the expression of a gene.",
+        answer: "<ul><li>transcription is repressed, so less mRNA (and less of the protein) is made <b>[1]</b></li></ul>"
+      }
+    ]
+  },
+  {
+    id: 40,
     type: "structured",
     part: "2",
     category: "Data analysis",

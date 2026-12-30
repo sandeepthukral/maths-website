@@ -10,15 +10,17 @@ var QUESTIONS = [
     part: "1A",
     category: "Statistics",
     marks: 1,
-    question: "The lengths of five leaves were 42, 45, 45, 48 and 50 mm. What are the mean and the range?",
+    question: "The box plots show the lengths of leaves collected in the shade and in the sun. What is the interquartile range (IQR) of the leaves from the shade?",
+    diagram: "data/grade-11/biology-hl-midterms/img/set-01-box.svg",
+    diagramAlt: "Two horizontal box plots of leaf length in millimetres on a scale from 0 to 80. Shade: whiskers 20 and 60, box from 30 to 45, line at 35. Sun: whiskers 35 and 75, box from 45 to 60, line at 55.",
     options: [
-      "Mean 46 mm, range 8 mm",
-      "Mean 46 mm, range 5 mm",
-      "Mean 45 mm, range 8 mm",
-      "Mean 45 mm, range 5 mm"
+      "15 mm",
+      "35 mm",
+      "40 mm",
+      "45 mm"
     ],
     correct: 0,
-    answer: "Mean = (42 + 45 + 45 + 48 + 50) ÷ 5 = 230 ÷ 5 = 46 mm. The range is the difference between the largest and the smallest value: 50 − 42 = 8 mm. 45 mm is the median (the middle value) and the mode (the most common value), not the mean. 5 is the number of leaves, which is the sample size."
+    answer: "The box runs from the lower quartile (Q1 = 30 mm) to the upper quartile (Q3 = 45 mm), so IQR = 45 − 30 = <strong>15 mm</strong>. It is the spread of the middle 50% of the data. 35 mm is the median (the line inside the box), 40 mm is the range (60 − 20) and 45 mm is Q3 on its own."
   },
   {
     id: 2,
@@ -28,12 +30,12 @@ var QUESTIONS = [
     marks: 1,
     question: "A <em>t</em>-test compares the mean mass of two groups of seedlings, using a significance level of 0.05. The result is <em>p</em> = 0.02. What can be concluded?",
     options: [
-      "The null hypothesis is rejected, because <em>p</em> is smaller than 0.05",
       "There is a 2% chance that the null hypothesis is true",
-      "The null hypothesis is not rejected, because <em>p</em> is smaller than 0.05",
-      "98% of the seedlings in one group are heavier than those in the other group"
+      "The null hypothesis is rejected, because <em>p</em> is smaller than 0.05",
+      "98% of the seedlings in one group are heavier than those in the other group",
+      "The null hypothesis is not rejected, because <em>p</em> is smaller than 0.05"
     ],
-    correct: 0,
+    correct: 1,
     answer: "0.02 is <strong>less</strong> than 0.05, so the null hypothesis (“there is no significant difference between the means”) is rejected. If there were really no difference, a result at least this large would be expected by chance only 2% of the time. That is not the same as saying that the null hypothesis has a 2% chance of being true. The <em>p</em>-value also says nothing about the percentage of individual seedlings that differ."
   },
   {
@@ -60,12 +62,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Which two species are most closely related, judging only from their binomial names?",
     options: [
+      "<em>Ursus arctos</em> and <em>Ursus maritimus</em>",
       "<em>Morus alba</em> and <em>Quercus alba</em>",
       "<em>Turdus migratorius</em> and <em>Ectopistes migratorius</em>",
-      "<em>Ursus arctos</em> and <em>Ursus maritimus</em>",
       "<em>Ursus arctos</em> and <em>Helarctos malayanus</em>"
     ],
-    correct: 2,
+    correct: 0,
     answer: "The first word of a binomial is the <strong>genus</strong>. Two species in the same genus (<em>Ursus</em>) are more closely related than species in different genera. The second word only identifies the species within its genus. It is often descriptive (<em>alba</em> means white), so sharing it does not show a relationship: <em>Morus alba</em> is a mulberry and <em>Quercus alba</em> is an oak."
   },
   {
@@ -76,12 +78,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Humans have 46 chromosomes and chimpanzees have 48. Which evidence supports the hypothesis that human chromosome 2 formed by fusion of two ancestral chromosomes?",
     options: [
-      "It has telomere-like sequences near its middle",
       "Its genes do not match genes on any chimpanzee chromosome",
       "It is the shortest chromosome in the human karyogram",
+      "It has telomere-like sequences near its middle",
       "It is the only human chromosome without a centromere"
     ],
-    correct: 0,
+    correct: 2,
     answer: "Telomeres normally occur only at the <strong>ends</strong> of chromosomes, so telomere sequences in the middle suggest that two ends joined. Chromosome 2 also has the remains of a second, inactive centromere, as expected because each original chromosome had one. The banding pattern and genes of chromosome 2 <strong>do</strong> match two chimpanzee chromosomes (12 and 13). It has one working centromere, and it is one of the longest human chromosomes."
   },
   {
@@ -92,12 +94,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Why is the biological species concept difficult to apply to bacteria?",
     options: [
-      "They show no genetic variation within a population",
       "Their DNA is circular, so it cannot be compared between species",
-      "They reproduce asexually and can transfer genes to other species",
-      "They all have the same chromosome number"
+      "They show no genetic variation within a population",
+      "They all have the same chromosome number",
+      "They reproduce asexually and can transfer genes to other species"
     ],
-    correct: 2,
+    correct: 3,
     answer: "The biological species concept defines a species as a group of organisms that can <strong>interbreed</strong> and produce fertile offspring. Bacteria do not interbreed: they divide by binary fission. Horizontal gene transfer also moves genes between unrelated bacteria, which blurs the boundaries. Bacteria do vary genetically (by mutation, for example), and circular DNA can be sequenced and compared like any other DNA."
   },
   {
@@ -106,17 +108,17 @@ var QUESTIONS = [
     part: "1A",
     category: "A3.2 Classification and cladistics",
     marks: 1,
-    question: "The cladogram shows five species, P to T. Which statement is correct?",
-    diagram: "data/grade-11/biology-hl-midterms/img/set-01-clad1.svg",
-    diagramAlt: "Cladogram. P and Q join at the most recent node on the left. R joins the P and Q branch at an earlier node. S and T join each other. The two groups meet at the root.",
+    question: "The cladogram shows six species. Which node represents the most recent common ancestor of species II and species V?",
+    diagram: "data/grade-11/biology-hl-midterms/img/set-01-nodes.svg",
+    diagramAlt: "Horizontal cladogram of species I to VI. Node Y joins I and II. Node X joins Y and III. Node Z joins IV with the branch leading to V and VI. Node W joins X and Z.",
     options: [
-      "Q and R share a more recent common ancestor than P and Q do",
-      "P is more closely related to R than to S",
-      "R is more closely related to S than to P",
-      "S and T evolved from R"
+      "W",
+      "X",
+      "Y",
+      "Z"
     ],
-    correct: 1,
-    answer: "To judge how closely two species are related, trace their branches back to the node where they meet. P and R meet at a more recent node than P and S, so P is closer to R. R and S are drawn side by side, but they only meet at the root, so position along the tips means nothing. P and Q share the most recent node of all. Species at the tips are all living species: none is the ancestor of another."
+    correct: 0,
+    answer: "Trace the branches back from II and from V until they meet. II goes back through Y and X, and V goes back through Z. The two lines meet only at <strong>W</strong>, the root of this cladogram. X is the common ancestor of I, II and III only, Y of I and II only, and Z of IV, V and VI only. A node is a <strong>hypothetical</strong> common ancestor, not a living species."
   },
   {
     id: 8,
@@ -142,12 +144,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Comparing ribosomal RNA base sequences led to a change in classification in 1977. What was the change?",
     options: [
-      "Viruses were placed in a domain of their own",
-      "Prokaryotes were divided into two domains",
       "Fungi were moved into the same domain as bacteria",
-      "Eukaryotes were divided into plants and animals"
+      "Eukaryotes were divided into plants and animals",
+      "Prokaryotes were divided into two domains",
+      "Viruses were placed in a domain of their own"
     ],
-    correct: 1,
+    correct: 2,
     answer: "rRNA sequences showed that prokaryotes consist of two groups that differ from each other as much as they differ from eukaryotes. This led to three domains: Bacteria, Archaea and Eukarya. Viruses have no ribosomes, so they have no rRNA and are not in any domain. Fungi are eukaryotes."
   },
   {
@@ -159,9 +161,9 @@ var QUESTIONS = [
     question: "A water strider can stand on the surface of a pond. Which property of water makes this possible, and what causes that property?",
     options: [
       "Cohesion, caused by covalent bonds within water molecules",
-      "Adhesion, caused by hydrogen bonds between water and the insect’s legs",
+      "High specific heat capacity, caused by hydrogen bonds between water molecules",
       "Cohesion, caused by hydrogen bonds between water molecules",
-      "High specific heat capacity, caused by hydrogen bonds between water molecules"
+      "Adhesion, caused by hydrogen bonds between water and the insect’s legs"
     ],
     correct: 2,
     answer: "Water molecules at the surface are held together by hydrogen bonds. This cohesion produces <strong>surface tension</strong>, which resists being broken by a light insect. The covalent bonds are inside each molecule, so they do not hold different molecules together. The insect’s legs are hydrophobic: if water adhered to them, the legs would be wetted and sink. Specific heat capacity is about temperature change, not support."
@@ -174,8 +176,8 @@ var QUESTIONS = [
     marks: 1,
     question: "A ringed seal loses heat faster in water at 2 °C than in still air at 2 °C. Which physical property explains this?",
     options: [
-      "Water provides more buoyancy than air",
       "Water has a lower specific heat capacity than air",
+      "Water provides more buoyancy than air",
       "Water has a lower viscosity than air",
       "Water has a higher thermal conductivity than air"
     ],
@@ -190,9 +192,9 @@ var QUESTIONS = [
     marks: 1,
     question: "What is meant by the “Goldilocks zone” around a star?",
     options: [
-      "The range of distances at which planets have oxygen in the atmosphere",
       "The region in which planets have the same mass as Earth",
       "The region from which asteroids delivered water to Earth",
+      "The range of distances at which planets have oxygen in the atmosphere",
       "The range of distances at which a planet could have liquid water"
     ],
     correct: 3,
@@ -208,12 +210,12 @@ var QUESTIONS = [
     diagram: "data/grade-11/biology-hl-midterms/img/set-01-sugar.svg",
     diagramAlt: "Ring diagram of a hexose sugar with numbered carbon atoms. On carbon 1 the OH group points up and the H points down.",
     options: [
-      "Glycogen",
-      "Cellulose",
+      "Amylose",
       "Amylopectin",
-      "Amylose"
+      "Cellulose",
+      "Glycogen"
     ],
-    correct: 1,
+    correct: 2,
     answer: "On carbon 1 (the right-hand side of the ring) the –OH group points <strong>up</strong>, so this is beta-glucose (β-glucose). Cellulose is made of β-glucose. In alpha-glucose the –OH on carbon 1 points down. Amylose and amylopectin (the two forms of starch) and glycogen are all made of α-glucose."
   },
   {
@@ -240,12 +242,12 @@ var QUESTIONS = [
     marks: 1,
     question: "What makes triglycerides better than glycogen for long-term energy storage in animals?",
     options: [
-      "They contain more oxygen per gram, so more energy is released",
-      "They can be hydrolysed directly into glucose",
       "They release more energy per gram and do not affect osmosis",
-      "They are more soluble, so they are transported faster in blood"
+      "They can be hydrolysed directly into glucose",
+      "They are more soluble, so they are transported faster in blood",
+      "They contain more oxygen per gram, so more energy is released"
     ],
-    correct: 2,
+    correct: 0,
     answer: "Lipids release about twice as much energy per gram as carbohydrates. They are hydrophobic, so they do not draw water into cells, and the stores are lighter. They are <strong>insoluble</strong> in water. Hydrolysis gives fatty acids and glycerol, not glucose. Lipids contain <strong>less</strong> oxygen per gram: they are more reduced, which is why they release more energy when oxidised."
   },
   {
@@ -256,12 +258,12 @@ var QUESTIONS = [
     marks: 1,
     question: "How is a peptide bond formed?",
     options: [
+      "The amine groups of two amino acids react together, releasing water",
       "The carboxyl group of one amino acid reacts with the amine group of another, releasing water",
       "The R-group of one amino acid reacts with the R-group of another, releasing water",
-      "The carboxyl group of one amino acid reacts with the amine group of another, using water",
-      "The amine groups of two amino acids react together, releasing water"
+      "The carboxyl group of one amino acid reacts with the amine group of another, using water"
     ],
-    correct: 0,
+    correct: 1,
     answer: "A peptide bond is a C–N bond made by <strong>condensation</strong> between the –COOH of one amino acid and the –NH₂ of the next. One water molecule is released. Using water is hydrolysis, which breaks the bond. R-groups are not involved in the peptide bond: they interact later, when the polypeptide folds."
   },
   {
@@ -272,12 +274,12 @@ var QUESTIONS = [
     marks: 1,
     question: "A strong acid is added to a solution of a globular protein. Which interactions are disrupted most directly by the change in charge on the R-groups?",
     options: [
-      "Ionic bonds",
-      "Hydrophobic interactions",
+      "Disulfide bonds",
       "Peptide bonds",
-      "Disulfide bonds"
+      "Hydrophobic interactions",
+      "Ionic bonds"
     ],
-    correct: 0,
+    correct: 3,
     answer: "Extra H⁺ ions bind to negatively charged R-groups such as –COO⁻ and remove their charge. Ionic bonds need oppositely charged R-groups, so they break and the tertiary structure changes: the protein is denatured. Peptide bonds and disulfide bonds are covalent and are not broken in this way. Hydrophobic interactions are between uncharged, non-polar R-groups."
   },
   {
@@ -286,14 +288,14 @@ var QUESTIONS = [
     part: "1A",
     category: "B1.2 Proteins",
     marks: 1,
-    question: "Which description fits haemoglobin?",
+    question: "Which row describes haemoglobin?",
     options: [
-      "Globular, with two polypeptides, non-conjugated",
-      "Fibrous, with three polypeptides, non-conjugated",
-      "Fibrous, with four polypeptides, conjugated",
-      "Globular, with four polypeptides, conjugated"
+      "Shape: globular | Polypeptides: 4 | Conjugated: yes",
+      "Shape: globular | Polypeptides: 2 | Conjugated: no",
+      "Shape: fibrous | Polypeptides: 3 | Conjugated: no",
+      "Shape: fibrous | Polypeptides: 4 | Conjugated: yes"
     ],
-    correct: 3,
+    correct: 0,
     answer: "Haemoglobin is a rounded (globular), soluble protein with quaternary structure: four polypeptides. It is <strong>conjugated</strong> because each polypeptide holds a non-polypeptide haem group, which contains iron. The fibrous protein with three polypeptides is collagen. The globular protein with two polypeptides and no non-polypeptide part is insulin."
   },
   {
@@ -320,12 +322,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Hershey and Chase grew viruses in either <sup>32</sup>P (which labels DNA) or <sup>35</sup>S (which labels protein). The viruses infected bacteria. The mixture was blended and centrifuged, so that the bacteria formed a pellet. Where was most of the radioactivity found?",
     options: [
-      "Both <sup>32</sup>P and <sup>35</sup>S in the pellet",
-      "Both <sup>32</sup>P and <sup>35</sup>S in the liquid",
+      "<sup>32</sup>P in the pellet and <sup>35</sup>S in the liquid",
       "<sup>32</sup>P in the liquid and <sup>35</sup>S in the pellet",
-      "<sup>32</sup>P in the pellet and <sup>35</sup>S in the liquid"
+      "Both <sup>32</sup>P and <sup>35</sup>S in the pellet",
+      "Both <sup>32</sup>P and <sup>35</sup>S in the liquid"
     ],
-    correct: 3,
+    correct: 0,
     answer: "The virus injects its DNA into the bacterium and the protein coat stays outside. Blending knocks the coats off. The bacteria, with the <sup>32</sup>P-labelled DNA inside them, sink to form the pellet. The light <sup>35</sup>S-labelled protein coats stay in the liquid (the supernatant). This showed that DNA, not protein, is the genetic material."
   },
   {
@@ -336,12 +338,12 @@ var QUESTIONS = [
     marks: 1,
     question: "What is the structure of a nucleosome?",
     options: [
+      "DNA wrapped around a core of eight ribosomes",
       "A ring of DNA that is not attached to protein",
       "DNA wrapped around a core of eight histone proteins",
-      "DNA wrapped around a core of eight ribosomes",
       "RNA wrapped around a single histone protein"
     ],
-    correct: 1,
+    correct: 2,
     answer: "In eukaryotes, DNA is wound around a core of <strong>eight</strong> histone proteins. A further histone (H1) helps to hold the DNA in place, and linker DNA joins one nucleosome to the next. Nucleosomes help to pack DNA into chromosomes. DNA that is not attached to histones, often in a ring, is typical of bacteria."
   },
   {
@@ -353,11 +355,11 @@ var QUESTIONS = [
     question: "Bacteria with only “heavy” <sup>15</sup>N in their DNA are moved to a medium with only “light” <sup>14</sup>N. Their DNA replicates twice. What DNA molecules are present?",
     options: [
       "Half are heavy and half are light",
-      "Half are hybrid (one heavy and one light strand) and half are light",
+      "One quarter are heavy and three quarters are light",
       "All are hybrid (one heavy and one light strand)",
-      "One quarter are heavy and three quarters are light"
+      "Half are hybrid (one heavy and one light strand) and half are light"
     ],
-    correct: 1,
+    correct: 3,
     answer: "Replication is <strong>semi-conservative</strong>: each new molecule keeps one original strand. After one replication, every molecule is hybrid. In the second replication, each hybrid separates and both strands get a new light partner. One product is hybrid and the other is light, so the ratio is 1 : 1. Fully heavy DNA cannot remain, because both original strands were separated in the first replication."
   },
   {
@@ -366,9 +368,9 @@ var QUESTIONS = [
     part: "1A",
     category: "D1.1 DNA replication",
     marks: 1,
-    question: "The diagram shows the result of gel electrophoresis of DNA from a mother, her child and four men. Each person has two bands. Which man could be the child’s biological father?",
+    question: "The diagram shows DNA profiles of a mother, her child and four men. Which man could be the child’s biological father?",
     diagram: "data/grade-11/biology-hl-midterms/img/set-01-gel1.svg",
-    diagramAlt: "Gel with six lanes labelled mother, child, man 1, man 2, man 3 and man 4. Each lane has two bands at different distances from the wells.",
+    diagramAlt: "Gel with six lanes labelled mother, child, man 1, man 2, man 3 and man 4. Each lane has several bands at different distances from the wells.",
     options: [
       "Man 1",
       "Man 2",
@@ -376,7 +378,7 @@ var QUESTIONS = [
       "Man 4"
     ],
     correct: 2,
-    answer: "A child inherits one band from each parent. The child’s <strong>upper</strong> band matches one of the mother’s bands. The child’s <strong>lower</strong> band is not in the mother’s lane, so it must come from the father. Only Man 3 has a band at that position. The others can be ruled out, even where they have a band that matches the mother."
+    answer: "Every band in the child’s profile must come from one of the parents. First cross out the child’s bands that match the mother. <strong>Three</strong> bands are left, and all of them must be in the father’s profile. Only Man 3 has all three. Men 1, 2 and 4 each have two of the three, so they are ruled out. The more bands (markers) are compared, the smaller the chance of a false match."
   },
   {
     id: 24,
@@ -384,15 +386,17 @@ var QUESTIONS = [
     part: "1A",
     category: "D1.1 DNA replication",
     marks: 1,
-    question: "In which order do these enzymes act when an Okazaki fragment is made and joined to the lagging strand?",
+    question: "The diagram shows a replication fork. Which row identifies X, Y and Z?",
+    diagram: "data/grade-11/biology-hl-midterms/img/set-01-fork.svg",
+    diagramAlt: "Replication fork moving to the right. The upper template strand is labelled 3 prime at the left. A continuous new strand beside it is labelled X. The lower template strand has several short new pieces beside it, one labelled Y. The left end of the lower template strand is labelled Z and its right end is labelled 3 prime.",
     options: [
-      "DNA polymerase III → DNA primase → DNA ligase → DNA polymerase I",
-      "DNA ligase → DNA primase → DNA polymerase III → DNA polymerase I",
-      "DNA primase → DNA polymerase I → DNA polymerase III → DNA ligase",
-      "DNA primase → DNA polymerase III → DNA polymerase I → DNA ligase"
+      "X: Okazaki fragment | Y: leading strand | Z: 3′ end",
+      "X: leading strand | Y: Okazaki fragment | Z: 5′ end",
+      "X: leading strand | Y: Okazaki fragment | Z: 3′ end",
+      "X: lagging strand | Y: RNA primer | Z: 5′ end"
     ],
-    correct: 3,
-    answer: "<strong>DNA primase</strong> adds a short RNA primer. <strong>DNA polymerase III</strong> adds DNA nucleotides to the 3′ end of the primer. <strong>DNA polymerase I</strong> removes the RNA primer and replaces it with DNA. <strong>DNA ligase</strong> seals the remaining gap in the sugar–phosphate backbone. Polymerase III cannot start without a primer, and ligase must come last."
+    correct: 1,
+    answer: "X is made in one piece <strong>towards</strong> the fork, so it is the leading strand. Y is one of several short pieces made <strong>away from</strong> the fork, so it is an Okazaki fragment on the lagging strand. The two template strands are antiparallel. The lower template strand ends in 3′ on the right, so its other end, Z, must be the <strong>5′ end</strong>. Primers are much shorter than Okazaki fragments and are made of RNA."
   },
   {
     id: 25,
@@ -402,12 +406,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Part of the template strand of a gene is 3′–TAC CGA TTT ACC ATT–5′. Some mRNA codons are: AUG = Met, GCU = Ala, AAA = Lys, UGG = Trp, UAC = Tyr, CGA = Arg, UUU = Phe, ACC = Thr, UAA = stop. Which amino acid sequence is produced?",
     options: [
-      "Met–Arg–Lys–Thr",
+      "Tyr–Arg–Phe–Thr",
       "Trp–Lys–Ala–Met",
-      "Met–Ala–Lys–Trp",
-      "Tyr–Arg–Phe–Thr"
+      "Met–Arg–Lys–Thr",
+      "Met–Ala–Lys–Trp"
     ],
-    correct: 2,
+    correct: 3,
     answer: "First transcribe the template strand using complementary base pairs (A–U, T–A, C–G, G–C). The mRNA is 5′–AUG GCU AAA UGG UAA–3′. Then read the codons: Met, Ala, Lys, Trp, stop. The stop codon adds no amino acid. Tyr–Arg–Phe–Thr is what you get by mistake if you read the <strong>template DNA</strong> as if it were mRNA. Trp–Lys–Ala–Met is the correct sequence read backwards."
   },
   {
@@ -416,15 +420,17 @@ var QUESTIONS = [
     part: "1A",
     category: "D1.2 Protein synthesis",
     marks: 1,
-    question: "How can a single human gene code for several different polypeptides?",
+    question: "The diagram shows the pre-mRNA of a gene. All of the exons are joined in the mature mRNA. The start codon is at the beginning of exon 1 and the stop codon is at the end of exon 3. How many amino acids are in the polypeptide when it is first made?",
+    diagram: "data/grade-11/biology-hl-midterms/img/set-01-splice.svg",
+    diagramAlt: "Pre-mRNA drawn from 5 prime to 3 prime: exon 1, 150 nucleotides; intron 1, 200; exon 2, 90; intron 2, 300; exon 3, 60.",
     options: [
-      "Different combinations of exons are joined together in the mature mRNA",
-      "The genetic code has a different meaning in different tissues",
-      "Transcription starts from the 3′ end in some cells and the 5′ end in others",
-      "Different combinations of introns are translated by the ribosome"
+      "99",
+      "100",
+      "266",
+      "300"
     ],
     correct: 0,
-    answer: "This is <strong>alternative splicing</strong>. After transcription, introns are removed and the exons are joined. Some exons can be left out, so one pre-mRNA can give several mature mRNAs and several proteins. Introns are removed, not translated. The genetic code is the same in all tissues, and transcription always works in the 5′ to 3′ direction."
+    answer: "Introns are removed, so only the exons count: 150 + 90 + 60 = 300 nucleotides. That is 300 ÷ 3 = 100 codons. The last codon is a stop codon, which does not code for an amino acid, so there are <strong>99</strong> amino acids. 100 forgets the stop codon, 266 includes the introns (800 ÷ 3), and 300 forgets that three nucleotides make one codon."
   },
   {
     id: 27,
@@ -435,8 +441,8 @@ var QUESTIONS = [
     question: "What happens first during the initiation of translation in eukaryotes?",
     options: [
       "The small ribosomal subunit attaches to the 5′ end of the mRNA",
-      "The large ribosomal subunit attaches to the 3′ end of the mRNA",
       "A tRNA binds to the stop codon",
+      "The large ribosomal subunit attaches to the 3′ end of the mRNA",
       "A peptide bond forms between the first two amino acids"
     ],
     correct: 0,
@@ -450,9 +456,9 @@ var QUESTIONS = [
     marks: 1,
     question: "Which mutation is most likely to make a polypeptide non-functional?",
     options: [
+      "Substitution of the third base of a codon near the start",
       "Substitution of one base inside an intron",
       "Deletion of three bases near the end of the coding sequence",
-      "Substitution of the third base of a codon near the start",
       "Deletion of one base near the start of the coding sequence"
     ],
     correct: 3,
@@ -466,12 +472,12 @@ var QUESTIONS = [
     marks: 1,
     question: "Ultraviolet light causes a mutation in one skin cell of an adult. What is a possible consequence?",
     options: [
-      "The mutation will spread to every cell of the person’s body",
+      "The mutation will be repaired in the children but not in the person",
       "The mutation will be passed on to half of the person’s children",
-      "The cell may form a tumour, but children will not inherit the mutation",
-      "The mutation will be repaired in the children but not in the person"
+      "The mutation will spread to every cell of the person’s body",
+      "The cell may form a tumour, but children will not inherit the mutation"
     ],
-    correct: 2,
+    correct: 3,
     answer: "A skin cell is a <strong>somatic</strong> (body) cell. The mutation is passed only to cells formed from it by mitosis. If genes that control the cell cycle are affected, a tumour may form. Only mutations in <strong>germ</strong> cells, which produce gametes, can be inherited."
   },
   {
@@ -483,11 +489,11 @@ var QUESTIONS = [
     question: "What is the role of the guide RNA in CRISPR–Cas9 gene editing?",
     options: [
       "It joins the cut ends of the DNA together",
-      "It binds to the target DNA sequence and cuts both of its strands",
       "It is translated to produce the Cas9 enzyme",
-      "It pairs with the target DNA sequence and brings Cas9 to it"
+      "It pairs with the target DNA sequence and brings Cas9 to it",
+      "It binds to the target DNA sequence and cuts both of its strands"
     ],
-    correct: 3,
+    correct: 2,
     answer: "The guide RNA contains a sequence complementary to the target DNA, so it leads Cas9 to the right place by base pairing. <strong>Cas9</strong> is the enzyme that cuts both strands. The cell’s own repair enzymes join the cut ends, and this is when the gene can be knocked out or changed. The guide RNA is not translated."
   },
   {
@@ -496,15 +502,17 @@ var QUESTIONS = [
     part: "1A",
     category: "D2.2 Gene expression",
     marks: 1,
-    question: "What is the usual effect of methylation of cytosine bases in the promoter of a gene?",
+    question: "A plant was kept in the cold for 8 weeks. The graph shows the methylation of the promoter of one gene, and the amount of its mRNA, before and after. Which conclusion fits the data?",
+    diagram: "data/grade-11/biology-hl-midterms/img/set-01-cold.svg",
+    diagramAlt: "Bar chart. Before cold: promoter methylation 15 percent, mRNA 90 percent. After 8 weeks of cold: promoter methylation 70 percent, mRNA 20 percent.",
     options: [
-      "Translation of the mRNA becomes faster",
-      "The gene is removed during splicing",
-      "The base sequence of the gene is changed permanently",
-      "Transcription of the gene is reduced or prevented"
+      "The cold increased translation of the mRNA",
+      "The cold changed the base sequence of the promoter",
+      "Methylation of the promoter reduced transcription of the gene",
+      "Methylation of the promoter increased transcription of the gene"
     ],
-    correct: 3,
-    answer: "Methyl groups in the promoter usually stop transcription factors and RNA polymerase from starting transcription, so the gene is switched off. This is an <strong>epigenetic</strong> change: it affects expression without changing the base sequence. It acts before mRNA is made, so it does not speed up translation, and splicing acts on RNA rather than on genes."
+    correct: 2,
+    answer: "Methylation rose from 15% to 70% while mRNA fell from 90% to 20%. Methylation of cytosine in a promoter <strong>represses transcription</strong>, so less mRNA is made. This is an epigenetic change: the base sequence stays the same. The graph shows mRNA, not protein, so it gives no direct information about translation, and less mRNA would normally mean less translation."
   },
   {
     id: 32,
@@ -514,12 +522,12 @@ var QUESTIONS = [
     marks: 1,
     question: "A liver cell and a nerve cell come from the same person. Which statement about them is correct?",
     options: [
-      "They have different genomes, transcriptomes and proteomes",
-      "They have different genomes, but the same proteome",
+      "They have the same genome and transcriptome, but different proteomes",
       "They have the same genome, but different transcriptomes and proteomes",
-      "They have the same genome and transcriptome, but different proteomes"
+      "They have different genomes, transcriptomes and proteomes",
+      "They have different genomes, but the same proteome"
     ],
-    correct: 2,
+    correct: 1,
     answer: "Both cells came from the same zygote by mitosis, so they have the same <strong>genome</strong> (all the DNA). Different genes are switched on in each cell, so the <strong>transcriptome</strong> (all the RNA made) differs, and so does the <strong>proteome</strong> (all the proteins made). This is what makes the cells specialised."
   },
   {
@@ -530,34 +538,34 @@ var QUESTIONS = [
     marks: 1,
     question: "A protein binds to DNA near a gene and stops RNA polymerase from binding to the promoter. What is the effect?",
     options: [
-      "Less mRNA is transcribed from the gene",
       "The mRNA of the gene is broken down faster",
-      "The base sequence of the gene changes",
-      "The gene is copied more often in DNA replication"
+      "Less mRNA is transcribed from the gene",
+      "The gene is copied more often in DNA replication",
+      "The base sequence of the gene changes"
     ],
-    correct: 0,
+    correct: 1,
     answer: "Proteins that bind to DNA can regulate <strong>transcription</strong>. Some (activators) help RNA polymerase to bind and others (repressors) block it. If RNA polymerase cannot bind to the promoter, little or no mRNA is made, so less protein is made. Breaking down mRNA is a different way to control expression, which acts <strong>after</strong> transcription. Binding a protein does not change the base sequence."
   },
   {
     id: 34,
     type: "structured",
     part: "1B",
-    category: "B1.2 Proteins",
-    marks: 5,
+    category: "A1.1 Water",
+    marks: 3,
     parts: [
       {
         label: "a",
         marks: 2,
-        text: "Draw a labelled diagram to show the general structure of an amino acid.",
-        answerDiagram: "data/grade-11/biology-hl-midterms/img/set-01-aa.svg",
-        answerDiagramAlt: "Diagram of an amino acid with the amine group on the left, the alpha carbon with H and R in the centre and the carboxyl group on the right",
-        answer: "<ul><li>central (alpha) carbon atom bonded to a hydrogen atom and to a side chain labelled R / R-group <b>[1]</b></li><li>amine group (–NH₂) and carboxyl group (–COOH) both bonded to the alpha carbon and labelled <b>[1]</b></li></ul><p>The ionised form (–NH₃⁺ and –COO⁻) is also correct. Check that the bonds join the right atoms: C–N for the amine group and C–C for the carboxyl group.</p>"
+        text: "Draw two water molecules and the hydrogen bond between them. Show the partial charges.",
+        answerDiagram: "data/grade-11/biology-hl-midterms/img/set-01-waterans.svg",
+        answerDiagramAlt: "Two water molecules with partial charges. A dashed line labelled hydrogen bond joins a hydrogen of the first molecule to the oxygen of the second",
+        answer: "<ul><li>two molecules, each with one O joined to two H by solid lines (covalent bonds), with δ− on each O and δ+ on each H <b>[1]</b></li><li>a dashed line, labelled as a hydrogen bond, from an H of one molecule to the O of the <strong>other</strong> molecule <b>[1]</b></li></ul><p><strong>Exam tip:</strong> “draw” means use a pencil and add labels.</p>"
       },
       {
         label: "b",
-        marks: 3,
-        text: "Explain how replacing one amino acid in an enzyme could prevent the enzyme from working.",
-        answer: "<p>Any three of:</p><ul><li>the primary structure (sequence of amino acids) is changed <b>[1]</b></li><li>the new amino acid has a different R-group, for example hydrophobic instead of charged <b>[1]</b></li><li>different or fewer bonds form between R-groups: hydrogen bonds, ionic bonds, disulfide bonds or hydrophobic interactions <b>[1]</b></li><li>the tertiary structure / three-dimensional shape changes <b>[1]</b></li><li>the active site changes shape, so the substrate no longer binds <b>[1]</b></li></ul><p><strong>Exam tip:</strong> “Explain” needs a chain of cause and effect. Go from sequence, to R-group, to bonds, to shape, to function.</p>"
+        marks: 1,
+        text: "Outline how cohesion helps water to move up a plant.",
+        answer: "<ul><li>hydrogen bonds hold the water molecules together, so the column of water in the xylem does not break when it is pulled up (under tension) <b>[1]</b></li></ul>"
       }
     ]
   },
@@ -565,8 +573,23 @@ var QUESTIONS = [
     id: 35,
     type: "structured",
     part: "1B",
+    category: "B1.2 Proteins",
+    marks: 3,
+    parts: [
+      {
+        label: "a",
+        marks: 3,
+        text: "Explain how replacing one amino acid in an enzyme could prevent the enzyme from working.",
+        answer: "<p>Any three of:</p><ul><li>the primary structure (sequence of amino acids) is changed <b>[1]</b></li><li>the new amino acid has a different R-group, for example hydrophobic instead of charged <b>[1]</b></li><li>different or fewer bonds form between R-groups: hydrogen bonds, ionic bonds, disulfide bonds or hydrophobic interactions <b>[1]</b></li><li>the tertiary structure / three-dimensional shape changes <b>[1]</b></li><li>the active site changes shape, so the substrate no longer binds <b>[1]</b></li></ul><p><strong>Exam tip:</strong> “explain” needs a chain of cause and effect. Go from sequence, to R-group, to bonds, to shape, to function.</p>"
+      }
+    ]
+  },
+  {
+    id: 36,
+    type: "structured",
+    part: "1B",
     category: "D1.1 DNA replication",
-    marks: 6,
+    marks: 3,
     parts: [
       {
         label: "a",
@@ -576,24 +599,18 @@ var QUESTIONS = [
       },
       {
         label: "b",
-        marks: 3,
-        text: "Explain why the leading strand and the lagging strand are replicated differently.",
-        answer: "<p>Any three of:</p><ul><li>the two strands of DNA are antiparallel <b>[1]</b></li><li>DNA polymerase (III) can add nucleotides only to the 3′ end / works only in the 5′ to 3′ direction <b>[1]</b></li><li>the leading strand is made continuously, towards the replication fork <b>[1]</b></li><li>the lagging strand is made in short pieces (Okazaki fragments), away from the replication fork <b>[1]</b></li><li>the lagging strand needs a new RNA primer for every fragment, and DNA ligase to join the fragments <b>[1]</b></li></ul><p><strong>Exam tip:</strong> saying only that one strand is continuous and the other is not describes the difference. The first two points explain it.</p>"
-      },
-      {
-        label: "c",
         marks: 2,
-        text: "Outline how the polymerase chain reaction (PCR) copies a piece of DNA.",
-        answer: "<p>Any two of:</p><ul><li>heating to about 95 °C separates the two strands <b>[1]</b></li><li>cooling (to about 55 °C) lets primers bind to the ends of the target sequence <b>[1]</b></li><li>at about 72 °C a heat-stable DNA polymerase (Taq polymerase) builds the new strands <b>[1]</b></li><li>the cycle is repeated many times, and the amount of DNA doubles each time <b>[1]</b></li></ul>"
+        text: "Explain why the leading strand and the lagging strand are replicated differently.",
+        answer: "<ul><li>the two template strands are antiparallel <b>[1]</b></li><li>DNA polymerase III can add nucleotides only to the 3′ end (works only 5′ to 3′), so one new strand is made continuously towards the fork and the other in short fragments away from it <b>[1]</b></li></ul><p><strong>Exam tip:</strong> saying only that one strand is continuous and the other is not <em>describes</em> the difference. You need the reason as well.</p>"
       }
     ]
   },
   {
-    id: 36,
+    id: 37,
     type: "structured",
     part: "1B",
     category: "A3.2 Classification and cladistics",
-    marks: 4,
+    marks: 2,
     parts: [
       {
         label: "a",
@@ -603,14 +620,44 @@ var QUESTIONS = [
       },
       {
         label: "b",
-        marks: 3,
-        text: "Explain the advantages of classifying organisms according to their evolutionary relationships.",
-        answer: "<p>Any three of:</p><ul><li>all members of a group share a common ancestor / the classification matches evolutionary history <b>[1]</b></li><li>members of the group share characteristics inherited from that ancestor <b>[1]</b></li><li>so the characteristics of a newly found or little-studied member can be predicted, for example useful chemicals in a related plant <b>[1]</b></li><li>it can be based on objective evidence, such as base sequences of DNA or amino acid sequences <b>[1]</b></li><li>it avoids grouping unrelated species that look similar because of convergent evolution <b>[1]</b></li></ul>"
+        marks: 1,
+        text: "Outline one advantage of classifying organisms according to their evolutionary relationships.",
+        answer: "<p>Any one of:</p><ul><li>members of a clade share characteristics from a common ancestor, so the characteristics of a newly found member can be predicted <b>[1]</b></li><li>it avoids grouping unrelated species that look similar because of convergent evolution <b>[1]</b></li></ul>"
       }
     ]
   },
   {
-    id: 37,
+    id: 38,
+    type: "structured",
+    part: "1B",
+    category: "Statistics",
+    marks: 2,
+    parts: [
+      {
+        label: "a",
+        marks: 2,
+        text: "The resting heart rate of 15 students was measured. The same 15 students then trained for six weeks and were measured again. Explain whether a paired or an independent <em>t</em>-test should be used to compare the means.",
+        answer: "<ul><li>a paired <em>t</em>-test <b>[1]</b></li><li>because the two sets of data come from the same individuals, so each “before” value is matched with an “after” value <b>[1]</b></li></ul><p>An independent <em>t</em>-test is for two separate groups, such as 15 students who trained and 15 different students who did not.</p>"
+      }
+    ]
+  },
+  {
+    id: 39,
+    type: "structured",
+    part: "1B",
+    category: "D1.3 Mutation and gene editing",
+    marks: 2,
+    parts: [
+      {
+        label: "a",
+        marks: 2,
+        text: "Explain how a base substitution in the coding sequence of a gene may have no effect on the polypeptide.",
+        answer: "<ul><li>the genetic code is degenerate: several codons code for the same amino acid <b>[1]</b></li><li>so the new codon may code for the same amino acid, and the amino acid sequence does not change <b>[1]</b></li></ul>"
+      }
+    ]
+  },
+  {
+    id: 40,
     type: "structured",
     part: "2",
     category: "Data analysis",
