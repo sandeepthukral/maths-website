@@ -113,6 +113,8 @@
     async function init() {
       try {
         manifest = await fetch('manifest.json').then(r => r.json());
+        // Mock exams are taken as a whole on exam.html, so they are not mixed into random tests
+        manifest.grades.forEach(g => { g.topics = g.topics.filter(t => t.mode !== 'exam'); });
         renderTopicChecks();
       } catch (err) {
         document.getElementById('topic-checks').innerHTML =
