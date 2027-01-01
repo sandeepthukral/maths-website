@@ -61,6 +61,25 @@ A topic with `"mode": "exam"` in its `meta.json` opens in `exam.html` instead of
 
 Exam topics are left out of the random Practice Test.
 
+## Economics Paper 3 mocks
+
+A topic with `"mode": "paper3"` opens in `paper3.html`. See `data/grade-11/economics-hl-paper-3/`:
+
+- `set-01.js` holds the texts, tables and questions, and no answers.
+- `markscheme-01.js` holds the answers. The page loads it only for `&view=markscheme`.
+- Answer diagrams are drawn by `diagram.js` from the supply and demand functions in the mark scheme.
+
+These topics are also left out of the random Practice Test.
+
+## Tests
+
+```bash
+cd tests
+npm install
+npx playwright install chromium
+npx playwright test
+```
+
 ## Deploying to Render
 
 The repo includes a `render.yaml` that configures the service automatically.
@@ -84,6 +103,9 @@ maths-website/
 ├── topic.html              # Topic page — set list
 ├── practice.html           # Practice page — questions
 ├── exam.html               # Mock exam — timed, answers shown only at the end
+├── paper3.html             # Economics Paper 3 mock — question paper and mark scheme
+├── diagram.js              # Draws the supply and demand answer diagrams
+├── tests/                  # Playwright tests (kept apart so the site itself needs no npm install)
 ├── test.html               # Practice Test — randomised 10-question test
 ├── styles.css              # Shared styles
 ├── server.js               # Local dev server (Node.js)
