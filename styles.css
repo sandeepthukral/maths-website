@@ -593,6 +593,71 @@ section > .exam-section__title { margin-top: 2.25rem; }
 .self-mark { display: inline-block; margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; }
 .self-mark select { font: inherit; padding: 0.15rem 0.35rem; }
 
+/* ── Economics Paper 3 page ─────────────────────────── */
+.p3-cover__exam { font-weight: 600; color: var(--topic-color); }
+.p3-cover__facts { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1.5rem; font-weight: 600; }
+.p3-cover .setup-label { margin: 1.25rem 0 0.5rem; color: #64748b; }
+.p3-cover ul { padding-left: 1.25rem; font-size: 0.9375rem; }
+
+.p3-timer, .p3-switch, .p3-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.p3-switch { font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+.p3-switch input { width: 1rem; height: 1rem; accent-color: var(--topic-color); }
+.p3-actions .btn-generate, .p3-actions .reveal-btn { text-decoration: none; }
+.p3-actions--top { margin: 1.25rem 0; }
+
+.p3-stimulus { font-size: 0.9375rem; }
+.p3-stimulus__title { font-size: 1.0625rem; margin-bottom: 0.75rem; color: #0f172a; }
+.p3-para { display: grid; grid-template-columns: 2.25rem 1fr; margin-bottom: 0.75rem; }
+.p3-para__num { color: #64748b; font-weight: 600; }
+.p3-source { font-size: 0.8125rem; font-style: italic; color: #64748b; margin-top: 0.75rem; }
+.p3-equations { list-style: none; margin: 0.75rem 0 0.75rem 2.25rem; font-weight: 600; }
+.p3-table { border-collapse: collapse; width: 100%; font-size: 0.875rem; margin: 0.5rem 0; }
+.p3-table th, .p3-table td { border: 1px solid #cbd5e1; padding: 0.45rem 0.75rem; text-align: left; vertical-align: top; }
+.p3-table th { background: #f1f5f9; }
+.p3-markband td:first-child { white-space: nowrap; font-weight: 600; }
+
+.p3-question__head { display: grid; grid-template-columns: 4.25rem 1fr auto; gap: 0 0.5rem; font-size: 0.9375rem; }
+.p3-question__label, .p3-question__marks { font-weight: 600; white-space: nowrap; }
+.p3-question__prompt { min-width: 0; }
+.p3-hint:not(:empty) { margin-top: 0.75rem; }
+.p3-hint__text { margin-top: 0.5rem; padding: 0.6rem 0.875rem; font-size: 0.875rem; background: #fefce8; border-left: 3px solid #ca8a04; }
+.p3-diagram-box { height: 12cm; margin-top: 1rem; border: 1.5px solid #94a3b8; border-radius: 4px; }
+.p3-lines, .p3-print-only { display: none; }
+
+.p3-answer { margin-top: 1rem; padding-top: 0.25rem; border-top: 1px solid #e4e8f0; }
+.p3-answer .answer-label { margin: 1rem 0 0.35rem; }
+.p3-points { list-style: none; }
+.answer-text .p3-points { padding-left: 0; }
+.p3-points__mark { font-weight: 700; color: #0f172a; }
+.answer-text .p3-checklist { list-style: "✓  "; }
+.p3-diagram { overflow-x: auto; }
+.p3-swipe { display: none; }
+.nowrap { white-space: nowrap; }
+
+.diagram { display: block; width: 100%; min-width: 560px; max-width: 680px; height: auto; }
+.diagram text { font-size: 13px; fill: #1e293b; paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round; }
+.diagram .dg-small { font-size: 12px; }
+.diagram .dg-strong { font-weight: 600; fill: #0f172a; }
+.diagram .dg-name { font-size: 16px; font-weight: 700; fill: #0f172a; }
+.dg-axis { stroke: #0f172a; stroke-width: 1.5; }
+.dg-tick { stroke: #64748b; fill: none; }
+.dg-guide { stroke: #475569; stroke-dasharray: 4 4; }
+.dg-curve { stroke: #0f172a; stroke-width: 2.5; }
+.dg-curve--dash { stroke-dasharray: 10 4; }
+.dg-curve--limit { stroke: #b91c1c; }
+.dg-arrow { stroke: #0f172a; stroke-width: 1.75; }
+.dg-point { fill: #0f172a; }
+
+@media (max-width: 480px) {
+  .p3 .question-card { padding: 1.125rem 1rem; }
+  .p3-para { grid-template-columns: 1.9rem 1fr; }
+  .p3-question__head { grid-template-columns: 1fr auto; }
+  .p3-question__prompt { grid-column: 1 / -1; grid-row: 2; }
+}
+@media screen and (max-width: 640px) {
+  .p3-swipe { display: block; font-size: 0.8125rem; color: #64748b; }
+}
+
 /* ── Utility ─────────────────────────────────────────── */
 .empty {
   text-align: center;
@@ -623,4 +688,25 @@ section > .exam-section__title { margin-top: 2.25rem; }
     margin-bottom: 0.5rem;
     page-break-inside: avoid;
   }
+
+  /* Economics Paper 3: black on white, with space to write */
+  .p3 { line-height: 1.45; }
+  .p3 .answer-text { line-height: 1.5; }
+  .p3, .p3 * { color: black !important; }
+  .p3 .question-card { border: 0; border-radius: 0; padding: 0; margin-bottom: 1.25rem; }
+  .p3 .p3-cover { border-bottom: 1.5px solid black; padding-bottom: 1rem; }
+  .p3-actions, .p3-hint { display: none !important; }
+  .p3-print-only, .p3-lines { display: block; }
+  .p3-lines div { height: 8mm; border-bottom: 1px solid #777; }
+  .p3-diagram-box { border: 1px solid black; break-inside: avoid; }
+  .p3-question__head, .p3-table tr, .p3-para, .p3-diagram { break-inside: avoid; }
+  .p3 #part-b .question-card { break-inside: auto; }
+  #part-b, .p3-markscheme { break-before: page; }
+  .p3 section > .exam-section__title { margin: 0 0 0.75rem; break-after: avoid; }
+  .p3 .answer-label { break-after: avoid; }
+  .p3-table th { background: none; }
+  .p3-table th, .p3-table td { border-color: black; }
+  .p3-answer { border-color: #777; margin-top: 0.5rem; }
+  .p3-markscheme > .p3-source { margin: 0 0 1rem; }
+  .diagram { max-width: 15cm; min-width: 0; margin: 0 auto; }
 }

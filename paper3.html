@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Economics Paper 3 mock — Maths Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>@page { size: A4; margin: 16mm; }</style>
+</head>
+<body class="p3">
+  <div class="page">
+    <nav class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="#" id="bc-grade-link">…</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="#" id="bc-topic-link">…</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current" id="bc-set">…</span>
+    </nav>
+    <main id="p3-main"><p class="loading">Loading…</p></main>
+  </div>
+
+  <script>
+    const params    = new URLSearchParams(window.location.search);
+    const gradeSlug = params.get('grade');
+    const topicSlug = params.get('topic');
+    const setId     = params.get('set');
+    const isMarkscheme = params.get('view') === 'markscheme';
+    const storageKey = `paper3:${gradeSlug}/${topicSlug}/${setId}`;
+    const main = document.getElementById('p3-main');
+
+    /* ── Helpers ────────────────────────────── */
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error(`Could not load ${src}`));
+        document.head.appendChild(s);
+      });
+    }
+
+    const sumMarks = qs => qs.reduce((sum, q) => sum + q.marks, 0);
+    const list = (items, cls = '') => `<ul class="${cls}">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+
+    function viewUrl(markscheme) {
+      const p = new URLSearchParams({ grade: gradeSlug, topic: topicSlug, set: setId });
+      if (markscheme) p.set('view', 'markscheme');
+      return `paper3.html?${p}`;
+    }
+
+    function table(headers, rows, cls = '') {
+      return `
+        <table class="p3-table ${cls}">
+          <thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>`;
+    }
+
+    /* ── Shared blocks ──────────────────────── */
+    function header() {
+      const total = sumMarks(QUESTIONS);
+      return `
+        <header class="question-card p3-cover">
+          <p class="p3-cover__exam">Economics — Higher Level — Paper 3 (Mock)${isMarkscheme ? ' — Mark scheme' : ''}</p>
+          <h1 class="page-title">${PAPER.title}</h1>
+          <p class="p3-cover__facts"><span>Time: 1 hour 30 minutes</span><span>Total: ${total} marks</span></p>
+          ${isMarkscheme ? '' : `<h2 class="setup-label">Instructions to candidates</h2>${list(INSTRUCTIONS)}`}
+        </header>`;
+    }
+
+    function stimulus(s) {
+      let body;
+      if (s.type === 'text') {
+        body = s.paragraphs.map((p, i) => `
+          <div class="p3-para"><span class="p3-para__num">[${i + 1}]</span><p>${p}</p></div>`).join('');
+      } else if (s.type === 'table') {
+        body = table(s.headers, s.rows);
+      } else {
+        body = `<p>${s.intro}</p>${list(s.equations, 'p3-equations')}<p>${s.outro}</p>`;
+      }
+      return `
+        <section class="question-card p3-stimulus">
+          <h2 class="p3-stimulus__title">${s.title}</h2>
+          ${body}
+          ${s.source ? `<p class="p3-source">${s.source}</p>` : ''}
+        </section>`;
+    }
+
+    function prompt(q) {
+      return `
+        <div class="p3-question__head">
+          <span class="p3-question__label">${q.label}</span>
+          <p class="p3-question__prompt">${q.prompt}</p>
+          <span class="p3-question__marks">[${q.marks}]</span>
+        </div>`;
+    }
+
+    function sections(renderQuestion) {
+      return ['a', 'b'].map(part => {
+        const qs = QUESTIONS.filter(q => q.part === part);
+        return `
+          <section class="p3-part" id="part-${part}">
+            <h2 class="exam-section__title">Part (${part}) <span>[${sumMarks(qs)} marks]</span></h2>
+            ${qs.map(q => `<div class="question-card p3-question" id="q-${q.id}">${prompt(q)}${renderQuestion(q)}</div>`).join('')}
+          </section>`;
+      }).join('');
+    }
+
+    /* ── Question paper ─────────────────────── */
+    // Writing space: an empty box for diagrams, and four lines a mark that appear only in print.
+    function answerSpace(q) {
+      if (q.answerBox === 'diagram') return '<div class="p3-diagram-box" role="img" aria-label="Empty space for your diagram"></div>';
+      return `<div class="p3-lines" aria-hidden="true">${'<div></div>'.repeat(q.marks * 4)}</div>`;
+    }
+
+    function renderPaper() {
+      main.innerHTML = `
+        <div class="exam-bar">
+          <span class="p3-timer">
+            <span id="timer" class="exam-timer" role="timer"></span>
+            <button class="reveal-btn" id="timer-toggle"></button>
+            <button class="reveal-btn" id="timer-reset">Reset</button>
+          </span>
+          <label class="p3-switch"><input type="checkbox" id="exam-conditions"> Exam conditions (no hints)</label>
+        </div>
+        ${header()}
+        ${PAPER.stimulus.map(stimulus).join('')}
+        ${sections(q => `${q.hint ? `<div class="p3-hint" data-question="${q.id}"></div>` : ''}${answerSpace(q)}`)}
+        <div class="test-footer p3-actions">
+          <button class="reveal-btn" onclick="window.print()">Print this paper</button>
+          <a class="btn-generate" href="${viewUrl(true)}">Open the mark scheme</a>
+        </div>`;
+      startTimer();
+      startHints();
+    }
+
+    function startHints() {
+      const toggle = document.getElementById('exam-conditions');
+      const draw = () => document.querySelectorAll('.p3-hint').forEach(slot => {
+        if (toggle.checked) { slot.innerHTML = ''; return; }
+        const { hint } = QUESTIONS.find(q => q.id === Number(slot.dataset.question));
+        slot.innerHTML = `
+          <button class="reveal-btn" aria-expanded="false">Show hint</button>
+          <p class="p3-hint__text" hidden>${hint}</p>`;
+        const [button, text] = slot.children;
+        button.addEventListener('click', () => {
+          text.hidden = !text.hidden;
+          button.textContent = text.hidden ? 'Show hint' : 'Hide hint';
+          button.setAttribute('aria-expanded', String(!text.hidden));
+        });
+      });
+      toggle.addEventListener('change', draw);
+      draw();
+    }
+
+    // The timer is only a guide: it never submits or blocks anything.
+    function startTimer() {
+      const full = PAPER.minutes * 60000;
+      // endsAt is set while the timer runs; remaining is set while it is paused.
+      let state = { remaining: full, endsAt: null };
+      try { state = JSON.parse(localStorage.getItem(storageKey)) || state; } catch { /* start fresh */ }
+
+      const display = document.getElementById('timer');
+      const button  = document.getElementById('timer-toggle');
+      const left = () => state.endsAt ? state.endsAt - Date.now() : state.remaining;
+
+      function draw() {
+        const s = Math.max(0, Math.ceil(left() / 1000));
+        const pad = n => String(n).padStart(2, '0');
+        display.textContent = s ? `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}` : 'Time is up';
+        display.classList.toggle('exam-timer--over', s === 0);
+        button.textContent = state.endsAt ? 'Pause' : 'Start';
+        button.disabled = s === 0;
+      }
+      function set(next) {
+        state = next;
+        try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* storage is off: the timer still works */ }
+        draw();
+      }
+
+      button.addEventListener('click', () => set(state.endsAt
+        ? { remaining: Math.max(0, left()), endsAt: null }
+        : { remaining: null, endsAt: Date.now() + state.remaining }));
+      document.getElementById('timer-reset').addEventListener('click', () => set({ remaining: full, endsAt: null }));
+      setInterval(draw, 500);
+      draw();
+    }
+
+    /* ── Mark scheme ────────────────────────── */
+    const block = (title, body) => body ? `<h3 class="answer-label">${title}</h3><div class="answer-text">${body}</div>` : '';
+
+    function answer(q) {
+      const a = MARKSCHEME.answers.find(x => x.questionId === q.id);
+      const points = a.points && `<ul class="p3-points">${a.points.map(p =>
+        `<li><span class="p3-points__mark">[${p.marks}]</span> ${p.text}</li>`).join('')}</ul>`;
+      return `
+        <div class="p3-answer">
+          ${q.part === 'b' ? block('Markband', table(['Marks', 'Level descriptor'], MARKBAND.levels, 'p3-markband') + `<p>${MARKBAND.note}</p>`) : ''}
+          ${block('Suitable policies', a.suitable)}
+          ${block('Model answer', a.diagram ? `<p class="p3-swipe">Swipe sideways to see the whole diagram.</p><div class="p3-diagram" tabindex="0">${renderDiagram(a.diagram)}</div>` : a.modelAnswer)}
+          ${block(a.diagram ? 'Diagram guidance' : 'Marking points', points)}
+          ${block('Notes for marking', a.notes && list(a.notes))}
+          ${block('Examiner note', a.examinerNote)}
+          ${block('What earns top marks', a.checklist && list(a.checklist, 'p3-checklist'))}
+        </div>`;
+    }
+
+    function renderMarkscheme() {
+      // The texts are repeated in print only, so that a printed mark scheme can be used on its own.
+      main.innerHTML = `
+        ${header()}
+        <div class="p3-actions p3-actions--top">
+          <a class="reveal-btn" href="${viewUrl(false)}">← Back to the question paper</a>
+          <button class="reveal-btn" onclick="window.print()">Print this mark scheme</button>
+        </div>
+        <div class="p3-print-only">${PAPER.stimulus.map(stimulus).join('')}</div>
+        <div class="p3-markscheme">
+          <p class="p3-source">Syllabus covered: ${MARKSCHEME.syllabus}.</p>
+          ${sections(answer)}
+        </div>`;
+    }
+
+    /* ── Init ───────────────────────────────── */
+    async function init() {
+      const dir = `data/${gradeSlug}/${topicSlug}`;
+      try {
+        const scripts = [`${dir}/shared.js`, `${dir}/${setId}.js`];
+        // The mark scheme is fetched only for its own view, so the paper never contains an answer.
+        if (isMarkscheme) scripts.push('diagram.js', `${dir}/markband.js`, `${dir}/${setId.replace('set-', 'markscheme-')}.js`);
+        const [manifest] = await Promise.all([
+          fetch('manifest.json').then(r => r.json()),
+          ...scripts.map(loadScript)
+        ]);
+        const grade = manifest.grades.find(g => g.slug === gradeSlug);
+        const topic = grade?.topics.find(t => t.slug === topicSlug);
+
+        document.documentElement.style.setProperty('--topic-color', topic?.color ?? '#6366f1');
+        const gradeLink = document.getElementById('bc-grade-link');
+        gradeLink.textContent = grade?.title ?? gradeSlug;
+        gradeLink.href = `grade.html?grade=${gradeSlug}`;
+        const topicLink = document.getElementById('bc-topic-link');
+        topicLink.textContent = topic?.title ?? topicSlug;
+        topicLink.href = `topic.html?grade=${gradeSlug}&slug=${topicSlug}`;
+        document.getElementById('bc-set').textContent = `Mock ${Number(setId.replace('set-', ''))}${isMarkscheme ? ' mark scheme' : ''}`;
+        document.title = `${PAPER.title}${isMarkscheme ? ' (mark scheme)' : ''} — Maths Practice`;
+
+        if (isMarkscheme) renderMarkscheme();
+        else renderPaper();
+      } catch (err) {
+        main.innerHTML = `<p class="empty">Could not load this paper.<br><small>${err.message}</small></p>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

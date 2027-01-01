@@ -69,7 +69,7 @@
             .join('');
           return `
             <a class="set-card fade-in"
-               href="${topic.mode === 'exam' ? 'exam' : 'practice'}.html?grade=${gradeSlug}&topic=${topicSlug}&set=${set.id}">
+               href="${topic.mode || 'practice'}.html?grade=${gradeSlug}&topic=${topicSlug}&set=${set.id}">
               <div class="set-card__num">${num}</div>
               <div class="set-card__body">
                 <div class="set-card__title">${set.title}</div>
